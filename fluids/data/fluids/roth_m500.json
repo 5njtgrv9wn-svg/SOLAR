@@ -1,0 +1,78 @@
+{
+  "id": "roth_m500",
+  "name": "Carl Roth M500 silicone oil",
+  "category": "oil",
+  "phase": "liquid",
+  "description": "PDMS from the Hohl et al. stirred-tank experiments, tested at 20 °C.",
+  "properties": {
+    "density": {
+      "model": "constant",
+      "params": {
+        "value": 972.29
+      },
+      "T_range": [293.15, 293.15],
+      "p_range": [101325, 101325],
+      "source": "hohl",
+      "provenance": "published",
+      "uncertainty": "Single batch, no grade-wide uncertainty given.",
+      "checks": [
+        {
+          "T": 293.15,
+          "p": 101325,
+          "value": 972.29,
+          "rtol": 1e-06,
+          "source": "hohl",
+          "independent": false
+        },
+        {
+          "T": 293.15,
+          "p": 101325,
+          "value": 972.29,
+          "rtol": 1e-06,
+          "source": "roehl",
+          "independent": false
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "constant",
+      "params": {
+        "value": 0.506
+      },
+      "T_range": [293.15, 293.15],
+      "p_range": [101325, 101325],
+      "source": "hohl",
+      "provenance": "published",
+      "uncertainty": "Single batch, no grade-wide uncertainty given.",
+      "checks": [
+        {
+          "T": 293.15,
+          "p": 101325,
+          "value": 0.506,
+          "rtol": 1e-06,
+          "source": "hohl",
+          "independent": false
+        },
+        {
+          "T": 293.15,
+          "p": 101325,
+          "value": 0.506,
+          "rtol": 1e-06,
+          "source": "roehl",
+          "independent": false
+        }
+      ]
+    }
+  },
+  "sources": {
+    "hohl": {
+      "citation": "L. Hohl, S. Röhl and M. Kraume (2023), Chem. Eng. Technol., §3 and Table 1, Carl Roth M500 at 20 °C. Selected property facts converted to SI. The article is CC BY-NC.",
+      "url": "https://doi.org/10.1002/ceat.202200589"
+    },
+    "roehl": {
+      "citation": "S. R. Röhl, dissertation, TU Berlin (2024), Table 4.1. Same research group and data, temperature rounded to 293 K.",
+      "url": "https://doi.org/10.14279/depositonce-20058"
+    }
+  },
+  "notes": "Density by oscillating U-tube, dynamic viscosity by cone and plate. Fixed temperature. Nominal ambient pressure. Both checks refer to the same batch and verify transcription only."
+}

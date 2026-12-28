@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1220 1471" role="img" aria-labelledby="title desc">
+<title id="title">Reversing the deformation of a sphere</title><desc id="desc">A diagonal section shows water at reversal and return. The local error is signed. The logarithmic chart and table compare absolute errors over the entire cube.</desc>
+<rect width="1220" height="1471" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round">
+<text x="42" y="53" fill="#162f44" font-size="32" font-weight="700" text-anchor="start">Reversing the deformation of a sphere</text>
+<path d="M42.00,111.00 1178.00,111.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="1178" y="51" fill="#162f44" font-size="19" font-weight="600" text-anchor="end">128³ cells    /    Metal single</text>
+<text x="42" y="87" fill="#456174" font-size="17" font-weight="400" text-anchor="start">Prescribed 3D transport    /    Unit cube    /    Section at y = z</text>
+<text x="1178" y="87" fill="#162f44" font-size="17" font-weight="400" text-anchor="end">Horizontal x and vertical s = √2 y in metres, equal scale</text>
+<text x="78" y="147" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">A    Flow reversal</text>
+<text x="78" y="171" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Water fraction C at 1.5 s</text>
+<image x="78" y="186" width="334" height="472.34733" preserveAspectRatio="none" style="image-rendering:pixelated" href="data:image/png;base64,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"/>
+<path d="M78.00,186.00 412.00,186.00 412.00,658.35 78.00,658.35 78.00,186.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<path d="M78.00,658.35 78.00,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="78.0" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M161.50,658.35 161.50,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="161.5" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.25</text>
+<path d="M245.00,658.35 245.00,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="245.0" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M328.50,658.35 328.50,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="328.5" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.75</text>
+<path d="M412.00,658.35 412.00,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="412.0" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<path d="M73.00,658.35 78.00,658.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="663.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0</text>
+<path d="M73.00,591.55 78.00,591.55" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="596.5473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.2</text>
+<path d="M73.00,524.75 78.00,524.75" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="529.7473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.4</text>
+<path d="M73.00,457.95 78.00,457.95" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="462.9473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.6</text>
+<path d="M73.00,391.15 78.00,391.15" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="396.1473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.8</text>
+<path d="M73.00,324.35 78.00,324.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="329.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">1</text>
+<path d="M73.00,257.55 78.00,257.55" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="262.5473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="end">1.2</text>
+<path d="M73.00,190.75 78.00,190.75" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="69" y="195.74732983261373" fill="#456174" font-size="14" font-weight="400" text-anchor="end">1.4</text>
+<circle cx="194.900" cy="493.026" r="50.100" fill="none" stroke="white" stroke-width="3.8" stroke-dasharray="6 4"/>
+<circle cx="194.900" cy="493.026" r="50.100" fill="none" stroke="#162f44" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="461" y="147" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">B    Return</text>
+<text x="461" y="171" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Water fraction C at 3 s    /    2× detail</text>
+<image x="461" y="186" width="334" height="472.34733" preserveAspectRatio="none" style="image-rendering:pixelated" href="data:image/png;base64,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QAAEQAAEQAAQAAEQAAEQAARAAARAAAQAARAAARAAAUAAmlX2/HPhvvrlv3jqrWDetVeE+22jx7bo6yT//V+k5GfLwn1bxV7Hb0NP31QW7pP6D3IcARAAARAAAUAABEAABEAAEAABEAABEAAEQAAEQAAEAAEQAAEQAAFAAARAAARAABAAARAAARAABKBZFz0cf/DLjvfe99Rb44WVYh/0ub7h/uUB/cL95KlT4b57/4FwP1VfH+7VtXUeymnU44z4jXsf3HmH4wiAAAiAAAgAAiAAAiAAAoAACIAACIAAIAACIAACIAAIgAAIgAAIAAIgAAIgAAKAAAiAAAiAACAAafnqkqUpfnF86KlnkJIRw8L9uekzwj3VG8dK1/4i3J/f/IYjp6FXt8Jw37dgvuMIgAAgAAKAAAgAAiAACIAAIAACgAAIAAIgAAiAACAAAoAACAACIAAIgAAgAAKAAKRlyupnwn3jtjc99Qwyemj8QSK/Lytr0dc5Vh+/EWzw/DvDvTGRcPxmFHbND/cDd//IcQRAABAAAUAABAABEAAEQAAQAAFAAAQAARAABEAAEAABQAAEAAEQAARAABAAAUAA0rL8bzvC/eYVqz31DNIlNzfcX/zhDeE+smdRuB+srQn34gULw72+UQCac97ggeH+x7lzHUcABAABEAAEQAAQAAFAAAQAARAABEAAEAABQAAEAAEQAARAABAAAUAABAABEAAEIC2pPhhk1OKfhvuefxzyasggeTk54d67e/xBJYdOnAz3pqakY6bhwe9OD/cZQ851HAEQAARAABAAAUAABAABEAAEQAAQAAFAAAQAARAABEAAEAABQAAEAAEQAARAABCA0+rZynfjF+79y70a4H9MHTcm3JdNutJxBEAAQAAQAAEAAUAABAAEAAEQABAABEAAQAAQAAEAAUAABAAEAAFoUze98NtwX/G7lx2HDm/OxPHhvviSiY4jAAIAAoAACAAIAAIgACAACIAAgAAgAAIAAoAACAAIAAIgACAACEC7lOpjQSY/+US4v7Rjl6ORca6+YHS4r5p8teMIgAAIAAKAAAiAACAACIAACAACgAAIgAAgAAiAAIAAIAACAAKAAAgACAAC0CE0JZMtCsMf3tztaLRb108YH+73XeoNXwKAACAACAACgAAgAAIgAAgAAiAAAoAAIAACIAAIAAIgAAKAACAAAiAACAAC0LGleuPYzT5Yhnas6Mzu4V4xf178C8LJBAABQAAQAAQAAUAABEAAEAAEQAAEAAFAAARAABAABEAABAABQAAEQAAQAASgk3rp4P5wn/nwqnD/qLrG0Wg1z976vXD/+lmfdxwBQAAQAAQAAUAAEAAEAAFAABAABAABQAAQAAQAAUAAEAABEAAEAAHgvyRSfODMwj+/Eu5LfrMp3BsSCcfkY7k52eFedllJuN81Lt5zs7IdUwAQAAQAAUAAEAAEAAFAABAABAABQAAQAAQAAUAAEAAEAAFAABAAPoX6pqZwv3fLq+H+0PoXw726ts4x26GBffuE+7Tx54f7lOLh4f6Fbmc6JgIgAAIgACAAAiAAAgACIAACIAAgAAKAACAACAACgAAgAAgAAoAAIAAIAB3Inw4fCPd71m+M//6ud8K9MUWQ+M//YFlZ4b5kzrRwnzl0uKMhAAiAAIAAIAACAAKAAAgACAACIAAgAAiAAIAAIAACAAKAAAgACACfWjLFvvP4kXB/fOvWcN/w2o5wrzxyLNybksmMvlv/3j3Dfdftt4V7dopggAAgAAIAAoAACAAIAAIgACAACIAAgAAgAAIAAoAACAAIAAIgACAAZILjDfXh/vqxg+G+ee++cN9a8V64V3xYFe6HT/wz3BsaE+E+9Oyzwr18+tRwL+7R28NFAEAAQABAAEAAQABAABAAAQABQAAEAAQAARAAEAAEQABAAAAQAAAEAAABAEAAAARAAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAEwBUABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABACA1vUv6y+nAF+0R7QAAAAASUVORK5CYII="/>
+<path d="M461.00,186.00 795.00,186.00 795.00,658.35 461.00,658.35 461.00,186.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<path d="M511.10,658.35 511.10,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="511.1" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.2</text>
+<path d="M577.90,658.35 577.90,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="577.9" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.3</text>
+<path d="M644.70,658.35 644.70,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="644.7" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.4</text>
+<path d="M711.50,658.35 711.50,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="711.5" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M778.30,658.35 778.30,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="778.3" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.6</text>
+<path d="M456.00,642.83 461.00,642.83" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="452" y="647.8341622907672" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.2</text>
+<path d="M456.00,509.23 461.00,509.23" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="452" y="514.2341622907671" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.4</text>
+<path d="M456.00,375.63 461.00,375.63" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="452" y="380.6341622907671" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.6</text>
+<path d="M456.00,242.03 461.00,242.03" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="452" y="247.03416229076709" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.8</text>
+<circle cx="611.300" cy="445.791" r="100.200" fill="none" stroke="white" stroke-width="3.8" stroke-dasharray="6 4"/>
+<circle cx="611.300" cy="445.791" r="100.200" fill="none" stroke="#162f44" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="844" y="147" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">C    Local return error</text>
+<text x="844" y="171" fill="#456174" font-size="16" font-weight="400" text-anchor="start">C at 3 s minus C at 0 s    /    2× detail</text>
+<image x="844" y="186" width="334" height="472.34733" preserveAspectRatio="none" style="image-rendering:pixelated" href="data:image/png;base64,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"/>
+<path d="M844.00,186.00 1178.00,186.00 1178.00,658.35 844.00,658.35 844.00,186.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<path d="M894.10,658.35 894.10,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="894.1" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.2</text>
+<path d="M960.90,658.35 960.90,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="960.9" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.3</text>
+<path d="M1027.70,658.35 1027.70,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="1027.7" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.4</text>
+<path d="M1094.50,658.35 1094.50,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="1094.5" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M1161.30,658.35 1161.30,663.35" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="1161.3" y="679.3473298326137" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.6</text>
+<path d="M839.00,642.83 844.00,642.83" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="835" y="647.8341622907672" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.2</text>
+<path d="M839.00,509.23 844.00,509.23" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="835" y="514.2341622907671" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.4</text>
+<path d="M839.00,375.63 844.00,375.63" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="835" y="380.6341622907671" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.6</text>
+<path d="M839.00,242.03 844.00,242.03" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="835" y="247.03416229076709" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.8</text>
+<text x="78" y="715" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">Water</text>
+<defs><linearGradient id="water">
+<stop offset="0.000000" stop-color="#f2f8f8"/>
+<stop offset="0.250000" stop-color="#9ddbd3"/>
+<stop offset="1.000000" stop-color="#006c70"/>
+</linearGradient></defs>
+<rect x="150" y="704" width="250" height="12" fill="url(#water)" stroke="#98aeb9" stroke-width="0.7"/>
+<path d="M150.00,716.00 150.00,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="150.0" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M212.50,716.00 212.50,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="212.5" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.25</text>
+<path d="M275.00,716.00 275.00,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="275.0" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M337.50,716.00 337.50,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="337.5" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0.75</text>
+<path d="M400.00,716.00 400.00,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="400.0" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">1</text>
+<path d="M461.00,710.00 503.00,710.00" fill-rule="evenodd" fill="none" stroke="#162f44" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="514" y="715" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">Initial sphere, radius 0.15 m</text>
+<text x="461" y="736" fill="#456174" font-size="15" font-weight="400" text-anchor="start">B and C cover x and y from 0.125 to 0.625 m.</text>
+<defs><linearGradient id="change">
+<stop offset="0.000000" stop-color="#183e74"/>
+<stop offset="0.375000" stop-color="#619ac7"/>
+<stop offset="0.500000" stop-color="#f7f8f7"/>
+<stop offset="0.625000" stop-color="#eea571"/>
+<stop offset="1.000000" stop-color="#a63614"/>
+</linearGradient></defs>
+<rect x="859" y="704" width="305" height="12" fill="url(#change)" stroke="#98aeb9" stroke-width="0.7"/>
+<path d="M859.00,716.00 859.00,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="859.0" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">−1</text>
+<path d="M973.38,716.00 973.38,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="973.375" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">−0.25</text>
+<path d="M1011.50,716.00 1011.50,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="1011.5" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M1049.62,716.00 1049.62,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="1049.625" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">+0.25</text>
+<path d="M1164.00,716.00 1164.00,720.00" fill-rule="evenodd" fill="none" stroke="#456174" stroke-width="1"/>
+<text x="1164.0" y="736" fill="#456174" font-size="14" font-weight="400" text-anchor="middle">+1</text>
+<path d="M42.00,759.00 1178.00,759.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="42" y="797" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">D    L1 return error across the cube</text>
+<circle cx="56.00" cy="826.00" r="5.8" fill="white"/>
+<circle cx="56.00" cy="826.00" r="4.6" fill="#006c70"/>
+<text x="73" y="831" fill="#162f44" font-size="15" font-weight="400" text-anchor="start">Solar Metal</text>
+<path d="M214.00,819.00 228.00,819.00 228.00,833.00 214.00,833.00 214.00,819.00" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="2"/>
+<text x="238" y="831" fill="#162f44" font-size="15" font-weight="400" text-anchor="start">gVoFoam</text>
+<path d="M362.00,816.00 372.00,826.00 362.00,836.00 352.00,826.00 362.00,816.00" fill-rule="evenodd" fill="none" stroke="#162f44" stroke-width="2"/>
+<text x="379" y="831" fill="#162f44" font-size="15" font-weight="400" text-anchor="start">Owkes &amp; Desjardins</text>
+<path d="M114.00,1037.65 532.00,1037.65" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="105" y="1042.653375914726" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.0005</text>
+<path d="M114.00,998.02 532.00,998.02" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="105" y="1003.0220164252863" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.001</text>
+<path d="M114.00,958.39 532.00,958.39" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="105" y="963.3906569358467" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.002</text>
+<path d="M114.00,906.00 532.00,906.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="105" y="911.0008493881754" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.005</text>
+<path d="M114.00,866.37 532.00,866.37" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="105" y="871.3694898987358" fill="#456174" font-size="14" font-weight="400" text-anchor="end">0.01</text>
+<path d="M134.00,855.00 134.00,1049.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="134.0" y="1071" fill="#456174" font-size="15" font-weight="400" text-anchor="middle">32</text>
+<path d="M323.00,855.00 323.00,1049.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="323.0" y="1071" fill="#456174" font-size="15" font-weight="400" text-anchor="middle">64</text>
+<path d="M433.56,855.00 433.56,1049.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="433.5579126362985" y="1071" fill="#456174" font-size="15" font-weight="400" text-anchor="middle">96</text>
+<path d="M512.00,855.00 512.00,1049.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="512.0" y="1071" fill="#456174" font-size="15" font-weight="400" text-anchor="middle">128</text>
+<path d="M114.00,855.00 114.00,1049.00 532.00,1049.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1.2"/>
+<text x="42" y="952" fill="#162f44" font-size="16" font-weight="600" text-anchor="middle" transform="rotate(-90 42 952)">E1 (m³)</text>
+<text x="323" y="1096" fill="#162f44" font-size="16" font-weight="600" text-anchor="middle">Cells per side, N    /    Log scales</text>
+<path d="M134.00,884.22 323.00,946.15" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="2.5"/>
+<path d="M323.00,946.15 433.56,997.94" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="2.5"/>
+<path d="M433.56,997.94 512.00,1036.56" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="2.5"/>
+<path d="M127.00,864.26 141.00,864.26 141.00,878.26 127.00,878.26 127.00,864.26" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="2"/>
+<path d="M316.00,926.15 330.00,926.15 330.00,940.15 316.00,940.15 316.00,926.15" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="2"/>
+<path d="M505.00,996.67 519.00,996.67 519.00,1010.67 505.00,1010.67 505.00,996.67" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="2"/>
+<path d="M134.00,876.94 144.00,886.94 134.00,896.94 124.00,886.94 134.00,876.94" fill-rule="evenodd" fill="none" stroke="#162f44" stroke-width="2"/>
+<path d="M323.00,945.71 333.00,955.71 323.00,965.71 313.00,955.71 323.00,945.71" fill-rule="evenodd" fill="none" stroke="#162f44" stroke-width="2"/>
+<path d="M512.00,1020.92 522.00,1030.92 512.00,1040.92 502.00,1030.92 512.00,1020.92" fill-rule="evenodd" fill="none" stroke="#162f44" stroke-width="2"/>
+<circle cx="134.00" cy="884.22" r="5.8" fill="white"/>
+<circle cx="134.00" cy="884.22" r="4.6" fill="#006c70"/>
+<circle cx="323.00" cy="946.15" r="5.8" fill="white"/>
+<circle cx="323.00" cy="946.15" r="4.6" fill="#006c70"/>
+<circle cx="433.56" cy="997.94" r="5.8" fill="white"/>
+<circle cx="433.56" cy="997.94" r="4.6" fill="#006c70"/>
+<circle cx="512.00" cy="1036.56" r="5.8" fill="white"/>
+<circle cx="512.00" cy="1036.56" r="4.6" fill="#006c70"/>
+<text x="585" y="797" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">E    Resolution and time step</text>
+<text x="1178" y="797" fill="#456174" font-size="16" font-weight="400" text-anchor="end">Δt = 1 / (8N) s</text>
+<text x="590" y="834" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">Device</text>
+<text x="730" y="834" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">N</text>
+<text x="833" y="834" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">Δt (ms)</text>
+<text x="976" y="834" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">E1 (m³)</text>
+<text x="1086" y="834" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">E2 (%)</text>
+<text x="1172" y="834" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">Order</text>
+<path d="M585.00,846.00 1178.00,846.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="590" y="871" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">CPU</text>
+<text x="730" y="871" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">32</text>
+<text x="833" y="871" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">3.9062</text>
+<text x="976" y="871" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">0.007267</text>
+<text x="1086" y="871" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">51.4</text>
+<text x="1172" y="871" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">—</text>
+<path d="M585.00,883.00 1178.00,883.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="590" y="907" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">Metal</text>
+<text x="730" y="907" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">32</text>
+<text x="833" y="907" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">3.9062</text>
+<text x="976" y="907" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">0.007318</text>
+<text x="1086" y="907" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">51.8</text>
+<text x="1172" y="907" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">—</text>
+<path d="M585.00,919.00 1178.00,919.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="590" y="943" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">Metal</text>
+<text x="730" y="943" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">64</text>
+<text x="833" y="943" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">1.9531</text>
+<text x="976" y="943" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">0.002477</text>
+<text x="1086" y="943" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">17.5</text>
+<text x="1172" y="943" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">1.56</text>
+<path d="M585.00,955.00 1178.00,955.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="590" y="979" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">Metal</text>
+<text x="730" y="979" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">96</text>
+<text x="833" y="979" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">1.3021</text>
+<text x="976" y="979" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">0.001001</text>
+<text x="1086" y="979" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">7.08</text>
+<text x="1172" y="979" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">2.23</text>
+<path d="M585.00,991.00 1178.00,991.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M585.00,1009.00 1178.00,1009.00" fill-rule="evenodd" fill="none" stroke="#dcf2ef" stroke-width="34"/>
+<text x="590" y="1015" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">Metal</text>
+<text x="730" y="1015" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">128</text>
+<text x="833" y="1015" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">0.9766</text>
+<text x="976" y="1015" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">5.097 × 10⁻⁴</text>
+<text x="1086" y="1015" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">3.61</text>
+<text x="1172" y="1015" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">2.35</text>
+<path d="M585.00,1027.00 1178.00,1027.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="585" y="1052" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">E1 integrates |C(3 s) − C(0 s)| over the cube.</text>
+<text x="585" y="1077" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">E2 divides E1 by the starting water volume. It can exceed 100%.</text>
+<text x="585" y="1102" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">Order compares consecutive grids on the same device.</text>
+<text x="42" y="1135" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Open symbols give context from Cifani et al. (2016) and Owkes &amp; Desjardins (2014), both Table 4. Algorithms and time steps differ.</text>
+<path d="M42.00,1160.00 1178.00,1160.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="42" y="1197" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">F    Thin sheets at reversal    /    128³</text>
+<text x="42" y="1230" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">Cell mask</text>
+<text x="308" y="1230" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">Components</text>
+<text x="532" y="1230" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">Water below cutoff</text>
+<path d="M42.00,1241.00 532.00,1241.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="42" y="1266" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">C ≥ 0.20</text>
+<text x="308" y="1266" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">1</text>
+<text x="532" y="1266" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">2.18%</text>
+<path d="M42.00,1277.00 532.00,1277.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="42" y="1300" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">C ≥ 0.50</text>
+<text x="308" y="1300" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">1</text>
+<text x="532" y="1300" fill="#162f44" font-size="16" font-weight="400" text-anchor="end">7.76%</text>
+<path d="M42.00,1311.00 532.00,1311.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="42" y="1338" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Counts use face-connected cells across the full cube.</text>
+<text x="42" y="1362" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Thin sheets can disappear as the cutoff rises.</text>
+<text x="42" y="1386" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Counts alone cannot establish physical breakup.</text>
+<text x="585" y="1197" fill="#162f44" font-size="20" font-weight="700" text-anchor="start">G    Volume and repeatability</text>
+<text x="585" y="1230" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">Peak relative volume drift across grids and 97 samples per run</text>
+<path d="M585.00,1241.00 1178.00,1241.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="585" y="1266" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">CPU double</text>
+<text x="1178" y="1266" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">2.89 × 10⁻¹⁵</text>
+<path d="M585.00,1277.00 1178.00,1277.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="585" y="1300" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">Metal single</text>
+<text x="1178" y="1300" fill="#162f44" font-size="16" font-weight="600" text-anchor="end">5.84 × 10⁻⁸</text>
+<path d="M585.00,1311.00 1178.00,1311.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="585" y="1338" fill="#162f44" font-size="16" font-weight="600" text-anchor="start">32³ CPU–Metal comparison at 1.5 s and 3 s</text>
+<text x="585" y="1362" fill="#456174" font-size="16" font-weight="400" text-anchor="start">Integrated absolute fraction difference divided by analytic sphere volume</text>
+<text x="585" y="1386" fill="#162f44" font-size="16" font-weight="400" text-anchor="start">At reversal    0.00219        At return    0.0203</text>
+<path d="M42.00,1410.00 1178.00,1410.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="42" y="1440" fill="#456174" font-size="16" font-weight="400" text-anchor="start">SOLAR    /    LeVeque–Enright transport test    /    8 blocks    /    24N steps</text>
+<text x="1178" y="1440" fill="#006c70" font-size="16" font-weight="600" text-anchor="end">All study checks passed</text>
+</g></svg>

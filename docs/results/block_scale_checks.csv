@@ -1,0 +1,10 @@
+pair,metric,value,upper_limit,detail,passed
+gpu_1000 vs gpu_1,changed_final_field,0,1,,True
+gpu_1000 vs gpu_1,changed_fields,0,1,,True
+gpu_1000 vs gpu_1,changed_metadata,0,1,,True
+gpu_1000 vs gpu_1,changed_axes,0,1,,True
+gpu_1000 vs gpu_1,changed_history,0,1,,True
+cpu_1000 vs gpu_1000,final_alpha_L1,3.339631857e-06,0.01,,True
+cpu_1000 vs gpu_1000,max_alpha_L1,3.339631857e-06,0.01,,True
+cpu_1000 vs gpu_1000,max_velocity_over_U,0.0002439119059,0.02,,True
+cpu_1000 vs gpu_1000,mean_jump_difference_over_exact,1.907560791e-05,0.02,,True

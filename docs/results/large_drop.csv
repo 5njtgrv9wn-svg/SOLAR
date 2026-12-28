@@ -1,0 +1,2 @@
+geometry,test,device,N,blocks,steps,initial_rel_err,peak_rel_drift,max_centroid_over_R,mid_L1,final_L1,mirror_z,mirror_xy,exchange_xy,max_du_over_U,peak_speed,peak_rel_phase_speed_err,peak_div_dt,mean_jump_Pa,rel_jump_err,rel_jump_rms,peak_p_resid,pressure_misses,passed
+cube,capillary,gpu,128,64,164,4.218847494e-14,7.889506334e-09,2.98918081e-05,0.0001321808692,0.0001582512557,0.0002651291357,7.652114585e-07,1.017626565e-06,0.001222161661,2.002544774,4.521142705e-07,3.887151934e-06,10.67996331,0.001246560623,0.001247934101,1.863582955e-05,0,True

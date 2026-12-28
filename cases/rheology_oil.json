@@ -1,0 +1,16 @@
+{
+  "name": "rheology_oil",
+  "mode": "lowspeed",
+  "axisymmetric": true,
+  "grid": "rheology_pipe",
+  "fluids": ["silicone_oil_100000", "air"],
+  "T": 298.15,
+  "p_abs": 101325,
+  "sigma": {"silicone_oil_100000|air": 0},
+  "gravity": [0, 0, 0.2],
+  "initial": {"background": "silicone_oil_100000", "shapes": [], "velocity": [0, 0, 0], "pressure": 0},
+  "t_end": 0.0002,
+  "dt_max": 0.000003125,
+  "output": {"every": 0.0002, "probes": [[0, 0, 0.00125]]},
+  "reference": []
+}

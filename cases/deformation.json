@@ -1,0 +1,30 @@
+{
+  "name": "deformation",
+  "mode": "lowspeed",
+  "grid": "deformation",
+  "axisymmetric": false,
+  "transport_only": true,
+  "vortex_period": 3,
+  "fluids": ["water", "air"],
+  "T": 293.15,
+  "p_abs": 101325,
+  "gravity": [0, 0, 0],
+  "sigma": {"water|air": 0},
+  "overrides": {"water": {"mu": 0}, "air": {"mu": 0}},
+  "initial": {
+    "background": "air",
+    "shapes": [
+      {"type": "sphere", "fluid": "water", "center": [0.35, 0.35, 0.35], "radius": 0.15}
+    ],
+    "velocity": [0, 0, 0],
+    "pressure": 0
+  },
+  "boundaries": {},
+  "t_end": 3,
+  "dt_max": 0.00390625,
+  "cfl": 0.5,
+  "output": {
+    "every": 0.375,
+    "history_every": 8
+  }
+}

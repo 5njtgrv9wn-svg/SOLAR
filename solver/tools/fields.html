@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>SOLAR · Field explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#152e40;font:15px -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif}main{width:min(1230px,96%);margin:0 auto;padding:0 14px 32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 0 21px}h1{font-size:20px;margin:0;font-weight:570;letter-spacing:-.5px}h1 b{letter-spacing:.12em;font-size:17px;color:#006d72}h1 span{color:#9caeb6;font-weight:300;margin:0 14px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cbd7db;background:white;border-radius:7px;padding:10px 13px}select{max-width:100%;padding-right:30px;font-weight:540}canvas:focus-visible,select:focus,button:focus,input:focus{outline:2px solid #00898b;outline-offset:2px}button:hover{background:#ecf6f5}button:disabled{opacity:.5}
+#title{font-size:clamp(22px,3vw,36px);font-weight:650;letter-spacing:-1px;margin:2px 0 10px}#detail{line-height:1.65;color:#526b7c;font-variant-numeric:tabular-nums}
+section{background:#fff;border-radius:14px;border:1px solid #dbe4e7;overflow:hidden}.pad{padding:24px 28px}.head{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}#time{color:#026368;font-size:30px;font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}.right{text-align:right}#step{font-size:14px;color:#5a7382;margin-top:6px}.tools{display:flex;align-items:center;gap:16px;margin:22px 0 8px;flex-wrap:wrap}.key{flex:1;min-width:164px;max-width:380px}.key div{height:10px;border-radius:6px}small{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:13px;color:#456174;padding-top:5px}#chart{height:clamp(310px,52vh,590px);width:100%;display:block;cursor:crosshair;touch-action:pan-y}.field{background:#f8fafb;border-top:1px solid #e9eef1;border-bottom:1px solid #e9eef1}
+nav{display:flex;gap:10px;align-items:center;padding:18px 28px}#play{min-width:80px;background:#075f63;border-color:#075f63;color:white}#play:hover{background:#024f52}input{accent-color:#007378;cursor:pointer}#scrub{min-width:60px;flex:1}#sample{min-width:65px;text-align:right;font-variant-numeric:tabular-nums}
+aside{background:#142f40;color:white;display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:18px;padding:21px 28px}aside label{font-size:13px;color:#bcd0d8;display:block;margin-bottom:9px}output{font-size:17px;line-height:1.4;font-variant-numeric:tabular-nums}footer{padding:17px 3px;font-size:14px;color:#526b7c;line-height:1.6}.hidden{display:none}#error{padding:20px;background:#ffefe6;color:#803d24}
+@media(max-width:680px){main{width:100%;padding:0 9px 20px}header{align-items:flex-start;flex-direction:column;gap:14px}header select{width:100%}.pad,nav,aside{padding:16px}.right{text-align:left}#time{font-size:24px}aside{grid-template-columns:1fr 1fr}.tools{align-items:flex-start}nav{gap:6px}button{padding:9px}#play{min-width:60px}#chart{height:42vh}.head{gap:10px}}
+.watcher{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);grid-template-areas:"field traces" "nav nav";border-top:1px solid #dde5e8}
+.field{grid-area:field;min-width:0;border-top:none}
+nav{grid-area:nav;min-width:0}
+.traces{grid-area:traces;display:grid;grid-template-rows:1fr 1fr;min-width:0;border-left:1px solid #dbe4e7}
+.trend{min-width:0;min-height:150px;padding:14px 20px 6px;border-bottom:1px solid #dbe4e7;display:flex;flex-direction:column;gap:4px}
+.trend div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trend output{color:#036669;font-weight:650;font-size:16px;white-space:nowrap}
+.trend select{background:#f3f7f8;border:0;border-radius:5px;padding:6px 8px;font-size:14px;max-width:100%}
+.trend canvas{width:100%;height:0;flex:1;min-height:94px;cursor:crosshair}
+#case{max-width:min(100%,525px);text-overflow:ellipsis}
+#zoom{font-size:14px}
+.watcher.solo,.watcher.wide{grid-template-columns:minmax(0,1fr);grid-template-areas:"field" "nav" "traces"}
+.watcher.solo .traces{display:none}
+.wide #chart{height:clamp(235px,32vh,340px)}
+.wide .traces{border-top:1px solid #dbe4e7;border-left:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+.wide .trend{min-height:185px}
+.wide .trend+.trend{border-left:1px solid #dbe4e7}
+@media(max-width:840px){
+ .watcher{grid-template-columns:minmax(0,1fr);grid-template-areas:"field" "nav" "traces"}
+ .traces{border-top:1px solid #dbe4e7;border-left:none}
+ .watcher .traces{grid-template-columns:1fr;grid-template-rows:auto}
+ .watcher .trend{padding:13px 16px 7px;min-height:170px;border-left:none}
+ .wide #chart{height:clamp(150px,28vh,240px)}
+ .tools{gap:13px}
+ .key{flex:1 1 190px;max-width:none}
+}
+@media(max-width:520px){
+ .tools{align-items:center;justify-content:space-between;gap:12px 8px}
+ #quantity,.key{flex-basis:100%;width:100%}
+ #zoom,.tools label{font-size:13px}
+ #zoom{max-width:50%;padding:6px}
+ #sample{min-width:51px;font-size:13px}
+ nav{padding:12px 10px}
+ #scrub{min-width:32px;width:0}
+ .trend output{font-size:14px}
+ aside div{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body><main>
+<header><h1><b>SOLAR</b><span>/</span>Field explorer</h1><select id="case" aria-label="Run"></select></header>
+<section>
+<div class="pad"><div class="head"><div><div id="title"></div><div id="detail"></div></div>
+<div class="right"><div id="time"></div><div id="step"></div></div></div>
+<div class="tools"><select id="quantity" aria-label="Field"></select>
+<div class="key"><div id="palette"></div><small><span id="min"></span><span id="units"></span><span id="max"></span></small></div>
+<label><input type="checkbox" id="interface" checked> 50% interface</label>
+<select id="zoom" aria-label="Field view">
+ <option value="1">Full domain</option><option value="phase">Follow phase 1</option>
+ <option value="2">2× at probe</option><option value="4">4× at probe</option>
+ <option value="8">8× at probe</option><option value="16">16× at probe</option>
+</select>
+</div></div>
+<div id="error" class="hidden"></div>
+<div id="watcher" class="watcher">
+<div class="field"><canvas id="chart" tabindex="0" aria-label="Computed x-z field. Use the arrow keys or tap a point to inspect a cell."></canvas></div>
+<nav><button id="play">Play</button><button id="prev" aria-label="Previous frame">‹</button>
+<input id="scrub" aria-label="Time sample" min="0" step="1" type="range"><button id="next" aria-label="Next frame">›</button><span id="sample"></span></nav>
+<div class="traces" id="traces" aria-label="Simulation histories">
+ <div class="trend"><div><select aria-label="First diagnostic"></select><output></output></div><canvas tabindex="0"></canvas></div>
+ <div class="trend"><div><select aria-label="Second diagnostic"></select><output></output></div><canvas tabindex="0"></canvas></div>
+</div>
+</div>
+<aside>
+<div><label id="probeLabel">Cell centre (m)</label><output id="coord"></output></div>
+<div><label id="fracLabel">Volume fraction</label><output id="frac"></output></div>
+<div><label id="pLabel">Pressure (Pa)</label><output id="pressure"></output></div>
+<div><label>Speed (m/s)</label><output id="speed"></output></div>
+</aside>
+</section>
+<footer id="note"></footer>
+</main>
+<script id="data" type="application/json">__SOLAR_DATA__</script>
+<script>
+'use strict';
+const cases=JSON.parse(document.getElementById('data').textContent), $=name=>document.getElementById(name);
+const canvas=$('chart'),ctx=canvas.getContext('2d');
+const fmt=(x,n=5)=>Number(x.toPrecision(n)).toString();
+const fluidName=id=>({glycerol_water_535:'53.5% glycerol solution',kf96_300:'KF-96-300cs',
+  roth_m50:'Roth M50',roth_m500:'Roth M500',xanthan_0p3:'0.3% xanthan'})[id]||id.replace(/_/g,' ');
+const titles={hysing1:'Rising bubble · Case 1',hysing2:'Rising bubble · Case 2',dambreak:'Dam break',shock_bubble:'Shock and helium cylinder',drop_roth_m50:'M50 oil drop in water',drop_roth_m500:'M500 oil drop in water',spatial_cube_capillary:'Translating drop · 3D',spatial_axis_capillary:'Translating drop · Axisymmetric',settling:'Settling drop in silicone oil'};
+const palettes=[
+ [[242,248,249],[179,224,223],[79,179,176],[6,124,135],[11,57,85]],
+ [[35,65,115],[79,148,188],[238,243,240],[232,158,85],[166,51,26]],
+ [[222,243,237],[95,193,184],[20,133,151],[33,76,125],[28,34,77]]
+];
+let job,index,fields,token=0,sequence=null,locator=null,point=null,follow=true,cache=new Map();
+const traces=Array.from(document.querySelectorAll('.trend'));
+function name(r){return (r.label||titles[r.name]||r.name.replace(/_/g,' '))+'  ·  '+r.cells.toLocaleString('en-US')+' cells  ·  '+(r.device==='gpu'?'Metal':'CPU')}
+cases.forEach((r,i)=>$('case').add(new Option(name(r),i)));
+function color(stops,f){
+ const a=Math.min(stops.length-1,Math.max(0,f*(stops.length-1))),i=Math.min(stops.length-2,Math.floor(a));
+ return stops[i].map((v,k)=>Math.round(v+(stops[i+1][k]-v)*(a-i)));
+}
+function locate(e,x){
+ let lo=0,hi=e.length-1;
+ while(hi-lo>1){const m=(lo+hi)>>1;if(e[m]<=x)lo=m;else hi=m;}
+ return lo;
+}
+function at(k,n){
+ const [a,u,v,w,p]=fields;
+ return k===0?a[n]:k===1?p[n]:k===2?Math.hypot(u[n],v[n],w[n]):k===3?u[n]:k===4?w[n]:k===5?v[n]:fields[k][n];
+}
+function probe(){
+ if(!fields||!point)return;
+ const [i,k]=point,n=k*job.shape[0]+i;
+ $('coord').textContent=fmt((job.x[i]+job.x[i+1])/2,5)+', '+fmt((job.z[k]+job.z[k+1])/2,5);
+ const active=fields[5][n];
+ ['frac','pressure','speed'].forEach((key,m)=>$(key).textContent=active?fmt(at(m,n),6):'Solid');
+}
+function timeLabel(t,n=6){
+ return job.time<.001?fmt(t*1e6,n)+' μs':job.time<1?fmt(t*1000,n)+' ms':fmt(t,n)+' s';
+}
+function plotTrace(panel){
+ if(panel.hidden||!job.series.length)return;
+ const series=job.series[Number(panel.querySelector('select').value)];
+ const chart=panel.querySelector('canvas'),g=chart.getContext('2d');
+ const W=chart.clientWidth,H=chart.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
+ if(!W||!H)return;
+ chart.width=Math.round(W*d);chart.height=Math.round(H*d);g.scale(d,d);
+ const v=series.values[index],t=job.frames[index].t;
+ const readout=fmt(v,5)+(series.unit?' '+series.unit:'');
+ panel.querySelector('output').textContent=readout;
+ chart.setAttribute('aria-label',series.label+' at '+timeLabel(t)+', '+readout+'. Use the arrow keys to change frame.');
+ let lo=Infinity,hi=-Infinity;
+ for(const [,y] of series.samples){lo=Math.min(lo,y);hi=Math.max(hi,y);}
+ if(!(hi>lo)){const pad=Math.abs(lo)*.02||1;lo-=pad;hi+=pad;}
+ const label=y=>{
+  const digits=Math.max(3,Math.min(11,2+Math.ceil(Math.log10(Math.max(Math.abs(hi),Math.abs(lo))/(hi-lo)))));
+  return y!==0&&(Math.abs(y)<.0001||Math.abs(y)>1e5)?y.toExponential(digits-1):fmt(y,digits);
+ };
+ g.font='11px -apple-system, sans-serif';
+ const ticks=[lo,(lo+hi)/2,hi],left=9+Math.max(...ticks.map(y=>g.measureText(label(y)).width));
+ const right=W-8,top=11,bottom=H-25;
+ const X=a=>left+(right-left)*a/(job.time||1),Y=b=>bottom-(bottom-top)*(b-lo)/(hi-lo);
+ chart.left=left;chart.right=right;
+ g.lineWidth=1;g.fillStyle='#526b7c';g.textAlign='right';
+ for(const y of ticks){
+  g.strokeStyle='#dfe7ea';g.beginPath();g.moveTo(left,Y(y));g.lineTo(right,Y(y));g.stroke();
+  g.fillText(label(y),left-7,Y(y)+3.5);
+ }
+ for(const [n,align] of [[0,'left'],[1,'center'],[2,'right']]){
+  g.textAlign=align;g.fillText(timeLabel(n*job.time/2,4),X(n*job.time/2),H-6);
+ }
+ g.strokeStyle='#067d80';g.lineWidth=1.7;g.lineJoin='round';g.beginPath();
+ for(const [a,b] of series.samples)g.lineTo(X(a),Y(b));
+ g.stroke();g.strokeStyle='#c64d1d';g.lineWidth=1;g.setLineDash([4,3]);
+ g.beginPath();g.moveTo(X(t),top);g.lineTo(X(t),bottom);g.stroke();g.setLineDash([]);
+ g.beginPath();g.arc(X(t),Y(v),4.5,0,Math.PI*2);g.fillStyle='#c64d1d';g.fill();
+ g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
+}
+function configureTraces(){
+ traces.forEach((panel,i)=>{
+  panel.hidden=i>=job.series.length;
+  panel.style.display=panel.hidden?'none':'';
+  const select=panel.querySelector('select'),chart=panel.querySelector('canvas');
+  select.replaceChildren();
+  job.series.forEach((s,n)=>select.add(new Option(s.label,n)));
+  select.value=String(i);
+  select.onchange=()=>{if(fields)plotTrace(panel)};
+  chart.onpointerdown=e=>{
+   if(!fields)return;
+   const t=job.time*(e.clientX-chart.getBoundingClientRect().left-chart.left)/(chart.right-chart.left);
+   const next=job.frames.reduce((best,f,j)=>Math.abs(f.t-t)<Math.abs(job.frames[best].t-t)?j:best,0);
+   pause();display(next);
+  };
+  chart.onkeydown=e=>{
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();pause();display(index+(e.key==='ArrowLeft'?-1:1));
+   }
+  };
+ });
+}
+function viewport(W,H){
+ const [nx,,nz]=job.shape,x=job.x,z=job.z;
+ const L=x[nx]-x[0],D=z[nz]-z[0],mode=$('zoom').value;
+ // Never stretch the solution to fill the available pixels.
+ let w=L,h=D,xc=(x[0]+x[nx])/2,zc=(z[0]+z[nz])/2;
+ if(mode==='phase'){
+  let left=nx,right=0,bottom=nz,top=0;
+  for(let n=0;n<nx*nz;n++)if(fields[5][n]&&fields[0][n]>=.5){
+   const i=n%nx,k=Math.floor(n/nx);
+   left=Math.min(i,left);right=Math.max(i+1,right);
+   bottom=Math.min(k,bottom);top=Math.max(k+1,top);
+  }
+  if(right>left){
+   xc=(x[left]+x[right])/2;zc=(z[bottom]+z[top])/2;
+   const length=x[right]-x[left],depth=z[top]-z[bottom];
+   const scale=Math.min(W/(1.7*length),H/(1.7*depth));
+   w=Math.min(L,W/scale);h=Math.min(D,H/scale);
+  }
+  if(follow)point=[locate(x,xc),locate(z,zc)];
+ }else if(mode!=='1'&&point){
+  const [i,k]=point;xc=(x[i]+x[i+1])/2;zc=(z[k]+z[k+1])/2;
+  const scale=Number(mode)*Math.min(W/L,H/D);
+  w=Math.min(L,W/scale);h=Math.min(D,H/scale);
+ }
+ const clip=(c,span,lo,hi)=>Math.max(lo,Math.min(c-span/2,hi-span));
+ return [clip(xc,w,x[0],x[nx]),clip(zc,h,z[0],z[nz]),w,h];
+}
+function draw(){
+ if(!fields)return;
+ const kind=Number($('quantity').value),[lo,hi]=job.ranges[kind];
+ const stops=palettes[[0,1,2,1,1,1,2,2][kind]],lut=Array.from({length:512},(_,n)=>color(stops,n/511));
+ $('palette').style.background='linear-gradient(90deg,'+stops.map(v=>'rgb('+v.join(',')+')').join(',')+')';
+ $('min').textContent=fmt(lo);$('max').textContent=fmt(hi);$('units').textContent=['fraction','Pa','m/s','m/s','m/s','m/s','kg/m³','J/m³'][kind];
+ const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.scale(dpr,dpr);
+ const [nx,ny,nz]=job.shape,x=job.x,z=job.z;
+ const [x0,z0,L,D]=viewport(Math.max(1,W-107),Math.max(1,H-73));
+ const scale=Math.max(1e-15,Math.min((W-107)/L,(H-73)/D)),w=L*scale,h=D*scale;
+ const left=(W-w)/2+22,top=(H-h)/2-13;
+ locator={left,top,w,h,scale,x0,z0};
+ const width=Math.max(1,Math.round(w*dpr)),height=Math.max(1,Math.round(h*dpr));
+ const pix=ctx.createImageData(width,height),data=pix.data;
+ const column=Array.from({length:width},(_,i)=>locate(x,x0+(i+.5)*L/width));
+ const a=fields[0],mask=fields[5],iso=$('interface').checked;
+ const colors=new Uint16Array(nx*nz);
+ for(let n=0;n<nx*nz;n++)colors[n]=hi===lo?256:Math.round(Math.max(0,Math.min(1,(at(kind,n)-lo)/(hi-lo)))*511);
+ for(let j=0,p=0;j<height;j++){
+   const k=locate(z,z0+D-(j+.5)*D/height);
+   for(let i=0;i<width;i++){
+     const n=k*nx+column[i];
+     const c=mask[n]?lut[colors[n]]:[170,180,185];
+     data[p++]=c[0];data[p++]=c[1];data[p++]=c[2];data[p++]=255;
+   }
+ }
+ ctx.putImageData(pix,Math.round(left*dpr),Math.round(top*dpr));
+ ctx.strokeStyle='#8fa5af';ctx.strokeRect(left,top,w,h);
+ const X=i=>left+((x[i]+x[i+1])/2-x0)*scale,Z=k=>top+(z0+D-(z[k]+z[k+1])/2)*scale;
+ if(iso){
+   ctx.save();ctx.beginPath();ctx.rect(left,top,w,h);ctx.clip();
+   ctx.beginPath();
+   const k0=Math.max(0,locate(z,z0)-1),k1=Math.min(nz-1,locate(z,z0+D)+1);
+   const i0=Math.max(0,locate(x,x0)-1),i1=Math.min(nx-1,locate(x,x0+L)+1);
+   for(let k=k0;k<k1;k++)for(let i=i0;i<i1;i++){
+     const n=k*nx+i,ids=[n,n+1,n+1+nx,n+nx];
+     if(ids.some(m=>!mask[m])||ids.every(m=>a[m]<.5)||ids.every(m=>a[m]>=.5))continue;
+     const xp=[X(i),X(i+1),X(i+1),X(i)],zp=[Z(k),Z(k),Z(k+1),Z(k+1)];
+     const q=[];for(let l=0;l<4;l++){let h=(l+1)%4,b=a[ids[l]],c=a[ids[h]];
+       if((b<.5)!==(c<.5)){let f=(.5-b)/(c-b);q.push([xp[l]+f*(xp[h]-xp[l]),zp[l]+f*(zp[h]-zp[l])]);}}
+     if(q.length===4&&(a[n]-.5)*(a[n+nx+1]-.5)<(a[n+1]-.5)*(a[n+nx]-.5))q.unshift(q.pop());
+     for(let l=0;l<q.length;l+=2){ctx.moveTo(...q[l]);ctx.lineTo(...q[l+1]);}
+   }
+   ctx.strokeStyle='#fff';ctx.lineWidth=2.9;ctx.stroke();ctx.strokeStyle='#c44d20';ctx.lineWidth=1.45;ctx.stroke();
+   ctx.restore();
+ }
+ ctx.fillStyle='#415e72';ctx.font='12px -apple-system, sans-serif';ctx.lineWidth=1;
+ ctx.textAlign='center';const xs=w<185?2:4,zs=h<165?2:4;
+ for(let n=0;n<=xs;n++)ctx.fillText(fmt(x0+L*n/xs,5),left+w*n/xs,top+h+20);
+ ctx.fillText((job.axisymmetric?'r':'x')+' (m)',left+w/2,top+h+40);
+ ctx.textAlign='right';for(let m=0;m<=zs;m++)ctx.fillText(fmt(z0+D*m/zs,5),left-9,top+h-h*m/zs+4);
+ ctx.fillText('z (m)',left-9,top-10);
+ if(point&&X(point[0])>=left&&X(point[0])<=left+w&&Z(point[1])>=top&&Z(point[1])<=top+h){
+  let [i,k]=point;ctx.beginPath();ctx.arc(X(i),Z(k),4,0,Math.PI*2);ctx.strokeStyle='white';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#192e3a';ctx.lineWidth=1.5;ctx.stroke();
+ }
+ probe();traces.forEach(plotTrace);
+}
+async function display(i){
+ const id=++token;
+ index=Math.max(0,Math.min(i,job.frames.length-1));const frame=job.frames[index];
+ $('scrub').value=index;$('sample').textContent=(index+1)+' / '+job.frames.length;
+ fields=null;
+ $('prev').disabled=index===0;$('next').disabled=index===job.frames.length-1;
+ try{
+   let data=cache.get(index);
+   if(!data){
+     const bytes=Uint8Array.from(atob(frame.data),c=>c.charCodeAt(0));
+     const source=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+     data=await new Response(source).arrayBuffer();
+     if(id!==token)return;
+     cache.set(index,data);if(cache.size>4)cache.delete(cache.keys().next().value);
+   }
+   const n=job.shape[0]*job.shape[2],count=job.mode==='compressible'?8:6;
+   if(data.byteLength!==n*count*4)throw Error('Incorrect frame size');
+   $('time').textContent=timeLabel(frame.t);
+   $('step').textContent='Step '+frame.step.toLocaleString('en-US')+' of '+job.steps.toLocaleString('en-US');
+   fields=Array.from({length:count},(_,m)=>new Float32Array(data,m*4*n,n));draw();
+ }catch(e){pause();$('error').classList.remove('hidden');$('error').textContent='Unable to read this field in the current browser. '+e.message;}
+}
+function pause(){clearInterval(sequence);sequence=null;$('play').textContent='Play'}
+function choose(){
+ pause();$('error').classList.add('hidden');job=cases[Number($('case').value)];fields=null;cache.clear();
+ const [nx,ny,nz]=job.shape;
+ const [fluid,other]=job.fluids.map(fluidName),shock=job.mode==='compressible';
+ $('title').textContent=(titles[job.name]||job.name.replace(/_/g,' '))+(job.label?' · '+job.label:'');
+ $('detail').textContent=(shock?'Compressible':'Low speed')+'   ·   '+(job.axisymmetric?'Axisymmetric':ny===1?'Planar':'3D')+'   ·   '+job.shape.filter(n=>n>1).join(' × ')+'   ·   '+job.blocks+' block'+(job.blocks>1?'s':'')+'   ·   '+(job.device==='gpu'?'Metal':'CPU')+' '+job.precision+'   ·   '+fluid+' / '+other;
+ $('fracLabel').textContent=fluid+' fraction';$('pLabel').textContent=(shock?'Absolute':'Gauge')+' pressure (Pa)';
+ $('probeLabel').textContent='Cell centre '+(job.axisymmetric?'r, z':'x, z')+' (m)';
+ $('note').textContent='Select a cell to probe it. Color limits stay fixed during playback. '+
+   (job.series.length?'Select a time on a history plot to see the nearest saved field. ':'')+
+   (job.name.startsWith('hysing')||job.name.startsWith('spatial_')?'This benchmark overrides the fluid properties. ':'')+
+   (ny>1?'Slice at y = '+fmt(job.y)+' m. ':'')+(job.axisymmetric?'Only the positive-radius half is shown. ':'')+
+   (shock?'The first material fraction marks a diffuse interface.':'The orange line follows the half-fraction contour of the cell averages.');
+ $('quantity').replaceChildren();
+ [fluid+' fraction','Pressure','Speed',job.axisymmetric?'Radial velocity':'x velocity','Vertical velocity'].forEach((v,i)=>$('quantity').add(new Option(v,i)));
+ if(ny>1)$('quantity').add(new Option('y velocity',5));
+ if(shock){$('quantity').add(new Option('Density',6));$('quantity').add(new Option('Total energy per volume',7));}
+ $('quantity').value=shock?'1':'0';
+ $('watcher').classList.toggle('wide',(job.x[nx]-job.x[0])/(job.z[nz]-job.z[0])>1.8);
+ $('watcher').classList.toggle('solo',!job.series.length);
+ $('zoom').value=job.name==='settling'?'phase':'1';follow=true;
+ configureTraces();
+ $('scrub').max=job.frames.length-1;point=[Math.floor(nx/2),Math.floor(nz/2)];
+ display(shock?job.frames.length-1:Math.floor(job.frames.length*.75));
+}
+$('case').onchange=choose;$('quantity').onchange=draw;$('interface').onchange=draw;
+$('zoom').onchange=()=>{follow=$('zoom').value==='phase';draw()};
+$('prev').onclick=()=>{pause();display(index-1)};$('next').onclick=()=>{pause();display(index+1)};
+$('scrub').oninput=()=>{pause();display(Number($('scrub').value))};
+$('play').onclick=()=>{if(sequence){pause();return}if(index===job.frames.length-1)display(0);
+ $('play').textContent='Pause';sequence=setInterval(()=>{if(index===job.frames.length-1){pause();return}display(index+1);},360)};
+canvas.onpointerdown=e=>{
+ if(!locator||!fields)return;
+ const box=canvas.getBoundingClientRect(),{left,top,w,h,scale,x0,z0}=locator,x=e.clientX-box.left-left,z=top+h-(e.clientY-box.top);
+ if(x>=0&&x<=w&&z>=0&&z<=h){follow=false;point=[locate(job.x,x0+x/scale),locate(job.z,z0+z/scale)];draw();}
+};
+canvas.onkeydown=e=>{
+ const arrow={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];
+ if(!arrow||!point||!fields)return;
+ e.preventDefault();follow=false;
+ point=point.map((v,d)=>Math.max(0,Math.min(job.shape[2*d]-1,v+arrow[d])));draw();
+};
+window.onresize=draw;choose();
+</script></body></html>

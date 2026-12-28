@@ -1,0 +1,5 @@
+change,base,other,speed_1_m_s_rel,speed_3_m_s_rel,rise_m_rel,limit,passed
+grid,coarse,medium,-0.0007254935846,-0.0008743735795,0.0009181806637,,True
+grid,medium,fine,0.0009709071189,-0.0008184810293,6.307705411e-05,0.01,True
+step,medium,half,-0.0003806272935,-0.0004484719314,-0.0008805556493,0.005,True
+device,cpu,coarse,-0.000274799924,-0.0001909547484,-0.0002614691988,0.005,True

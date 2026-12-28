@@ -1,0 +1,9 @@
+# Haas & Sturtevant, JFM 181 (1987), Table 2, 45 mm spherical helium bubble, M=1.25.
+# https://doi.org/10.1017/S0022112087002003
+# Speeds in the direction of decreasing x. Absolute errors calculated from the authors' 10% estimates.
+# These scoring windows are SOLAR choices in microseconds from first contact, not published fit endpoints.
+feature,start_us,end_us,speed_m_s,error_m_s
+incident,-30,-5,420,42
+refracted,8,36,960,96
+upstream,8,70,190,19
+transmitted,78,128,365,36.5

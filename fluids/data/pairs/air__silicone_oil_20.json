@@ -1,0 +1,39 @@
+{
+  "id": "air__silicone_oil_20",
+  "fluids": [
+    "air",
+    "silicone_oil_20"
+  ],
+  "kind": "gas-liquid",
+  "surface_tension": {
+    "model": "constant",
+    "params": {
+      "value": 0.0206
+    },
+    "T_range": [298.15, 298.15],
+    "p_range": null,
+    "uncertainty": null,
+    "provenance": "published",
+    "source": "kf",
+    "checks": [
+      {
+        "T": 298.15,
+        "p": 101325,
+        "value": 0.0206,
+        "rtol": 0.002,
+        "source": "kf",
+        "independent": false
+      }
+    ]
+  },
+  "diffusivity": null,
+  "miscible": false,
+  "contact_angles": [],
+  "sources": {
+    "kf": {
+      "citation": "Shin-Etsu, KF-96 Performance Test Results, §3 general characteristics table at 25 °C, Table 1 (kinematic viscosity), Table 5 (specific gravity t/4 °C), §§16 and 18.",
+      "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf"
+    }
+  },
+  "notes": "Tabulated typical value for this grade at 298.15 K in section 3 of the catalog. The same reading serves as a transcription check."
+}

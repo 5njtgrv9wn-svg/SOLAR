@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1220 584" role="img" aria-labelledby="title desc">
+<title id="title">How far has the water–air interface moved?</title><desc id="desc">Density errors of a piecewise-constant solution compared with an exact step and its cell averages. The two definitions coincide at an aligned front.</desc>
+<rect width="1220" height="584" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round">
+<text x="42" y="53" fill="#162f44" font-size="32" font-weight="700" text-anchor="start">How far has the water–air interface moved?</text>
+<path d="M42.00,111.00 1178.00,111.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1"/>
+<text x="43" y="87" fill="#456174" font-size="18" font-weight="400" text-anchor="start">One-dimensional transport at 10 m/s    /    CPU double    /    Each refinement halves the cell width</text>
+<text x="43" y="152" fill="#162f44" font-size="22" font-weight="700" text-anchor="start">2.5 mm of travel</text>
+<text x="636" y="152" fill="#162f44" font-size="22" font-weight="700" text-anchor="start">100 mm of travel</text>
+<path d="M95.00,183.00 140.00,183.00" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="3"/>
+<text x="151" y="188" fill="#162f44" font-size="17" font-weight="400" text-anchor="start">Sharp step</text>
+<path d="M277.00,183.00 322.00,183.00" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="333" y="188" fill="#162f44" font-size="17" font-weight="400" text-anchor="start">Exact cell averages</text>
+<path d="M688.00,183.00 733.00,183.00" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="3"/>
+<text x="744" y="188" fill="#162f44" font-size="17" font-weight="400" text-anchor="start">Second order</text>
+<path d="M911.00,183.00 956.00,183.00" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="967" y="188" fill="#162f44" font-size="17" font-weight="400" text-anchor="start">First order</text>
+<path d="M106.00,216.00 106.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M326.00,216.00 326.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M546.00,216.00 546.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M106.00,435.00 546.00,435.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1.4"/>
+<text x="94" y="440.0" fill="#456174" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M106.00,380.25 546.00,380.25" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="94" y="385.25" fill="#456174" font-size="15" font-weight="400" text-anchor="end">0.2</text>
+<path d="M106.00,325.50 546.00,325.50" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="94" y="330.5" fill="#456174" font-size="15" font-weight="400" text-anchor="end">0.4</text>
+<path d="M106.00,270.75 546.00,270.75" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="94" y="275.75" fill="#456174" font-size="15" font-weight="400" text-anchor="end">0.6</text>
+<path d="M106.00,216.00 546.00,216.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="94" y="221.0" fill="#456174" font-size="15" font-weight="400" text-anchor="end">0.8</text>
+<path d="M106.00,216.00 106.00,435.00 546.00,435.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1.2"/>
+<text x="54" y="325.5" fill="#162f44" font-size="16" font-weight="600" text-anchor="middle" transform="rotate(-90 54 325.5)">Relative density L¹ (%)</text>
+<text x="106.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">100</text>
+<text x="326.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">200</text>
+<text x="546.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">400</text>
+<text x="326" y="487" fill="#162f44" font-size="16" font-weight="600" text-anchor="middle">Axial cells</text>
+<path d="M106.00,228.99 326.00,288.39 546.00,369.33" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="3"/>
+<circle cx="106.00" cy="228.99" r="5.5" fill="#006c70"/>
+<text x="132.0" y="216.9858724674375" fill="#006c70" font-size="15" font-weight="600" text-anchor="middle">0.753</text>
+<circle cx="326.00" cy="288.39" r="5.5" fill="#006c70"/>
+<text x="326.0" y="276.3922343326125" fill="#006c70" font-size="15" font-weight="600" text-anchor="middle">0.536</text>
+<circle cx="546.00" cy="369.33" r="5.5" fill="#006c70"/>
+<text x="546.0" y="357.32933748363746" fill="#006c70" font-size="15" font-weight="600" text-anchor="middle">0.240</text>
+<path d="M106.00,426.15 326.00,413.52 546.00,369.33" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="106.00" cy="426.15" r="5.5" fill="#c04d1c"/>
+<circle cx="106.00" cy="426.15" r="2.8" fill="white"/>
+<text x="132.0" y="414.15205846977375" fill="#c04d1c" font-size="15" font-weight="600" text-anchor="middle">0.032</text>
+<circle cx="326.00" cy="413.52" r="5.5" fill="#c04d1c"/>
+<circle cx="326.00" cy="413.52" r="2.8" fill="white"/>
+<text x="326.0" y="401.52065819509875" fill="#c04d1c" font-size="15" font-weight="600" text-anchor="middle">0.078</text>
+<circle cx="546.00" cy="369.33" r="5.5" fill="#c04d1c"/>
+<circle cx="546.00" cy="369.33" r="2.8" fill="white"/>
+<path d="M701.00,216.00 701.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M811.00,216.00 811.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M921.00,216.00 921.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M1031.00,216.00 1031.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M1141.00,216.00 1141.00,435.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<path d="M701.00,435.00 1141.00,435.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1.4"/>
+<text x="689" y="440.0" fill="#456174" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M701.00,391.20 1141.00,391.20" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="689" y="396.2" fill="#456174" font-size="15" font-weight="400" text-anchor="end">1</text>
+<path d="M701.00,347.40 1141.00,347.40" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="689" y="352.4" fill="#456174" font-size="15" font-weight="400" text-anchor="end">2</text>
+<path d="M701.00,303.60 1141.00,303.60" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="689" y="308.6" fill="#456174" font-size="15" font-weight="400" text-anchor="end">3</text>
+<path d="M701.00,259.80 1141.00,259.80" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="689" y="264.8" fill="#456174" font-size="15" font-weight="400" text-anchor="end">4</text>
+<path d="M701.00,216.00 1141.00,216.00" fill-rule="evenodd" fill="none" stroke="#dbe5e9" stroke-width="1"/>
+<text x="689" y="221.0" fill="#456174" font-size="15" font-weight="400" text-anchor="end">5</text>
+<path d="M701.00,216.00 701.00,435.00 1141.00,435.00" fill-rule="evenodd" fill="none" stroke="#98aeb9" stroke-width="1.2"/>
+<text x="649" y="325.5" fill="#162f44" font-size="16" font-weight="600" text-anchor="middle" transform="rotate(-90 649 325.5)">Relative density L¹ (%)</text>
+<text x="701.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">100</text>
+<text x="811.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">200</text>
+<text x="921.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">400</text>
+<text x="1031.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">800</text>
+<text x="1141.0" y="461" fill="#456174" font-size="16" font-weight="400" text-anchor="middle">1600</text>
+<text x="921" y="487" fill="#162f44" font-size="16" font-weight="600" text-anchor="middle">Axial cells</text>
+<path d="M701.00,252.95 811.00,305.74 921.00,343.41 1031.00,370.17 1141.00,389.13" fill-rule="evenodd" fill="none" stroke="#c04d1c" stroke-width="3" stroke-dasharray="7 5"/>
+<circle cx="701.00" cy="252.95" r="5.5" fill="#c04d1c"/>
+<circle cx="701.00" cy="252.95" r="2.8" fill="white"/>
+<text x="727.0" y="240.95288388756836" fill="#c04d1c" font-size="15" font-weight="600" text-anchor="middle">4.156</text>
+<circle cx="811.00" cy="305.74" r="5.5" fill="#c04d1c"/>
+<circle cx="811.00" cy="305.74" r="2.8" fill="white"/>
+<circle cx="921.00" cy="343.41" r="5.5" fill="#c04d1c"/>
+<circle cx="921.00" cy="343.41" r="2.8" fill="white"/>
+<circle cx="1031.00" cy="370.17" r="5.5" fill="#c04d1c"/>
+<circle cx="1031.00" cy="370.17" r="2.8" fill="white"/>
+<circle cx="1141.00" cy="389.13" r="5.5" fill="#c04d1c"/>
+<circle cx="1141.00" cy="389.13" r="2.8" fill="white"/>
+<text x="1141.0" y="377.1314528991996" fill="#c04d1c" font-size="15" font-weight="600" text-anchor="middle">1.047</text>
+<path d="M701.00,358.40 811.00,388.70 921.00,407.16 1031.00,418.21 1141.00,424.80" fill-rule="evenodd" fill="none" stroke="#006c70" stroke-width="3"/>
+<circle cx="701.00" cy="358.40" r="5.5" fill="#006c70"/>
+<text x="727.0" y="346.3970976710772" fill="#006c70" font-size="15" font-weight="600" text-anchor="middle">1.749</text>
+<circle cx="811.00" cy="388.70" r="5.5" fill="#006c70"/>
+<circle cx="921.00" cy="407.16" r="5.5" fill="#006c70"/>
+<circle cx="1031.00" cy="418.21" r="5.5" fill="#006c70"/>
+<circle cx="1141.00" cy="424.80" r="5.5" fill="#006c70"/>
+<text x="1141.0" y="412.7965736008703" fill="#006c70" font-size="15" font-weight="600" text-anchor="middle">0.233</text>
+<text x="43" y="537" fill="#162f44" font-size="17" font-weight="400" text-anchor="start">Second order. The front moves ¼, ½ and 1 cell.</text>
+<text x="43" y="560" fill="#456174" font-size="17" font-weight="400" text-anchor="start">Only the finest grid has the exact step on a face.</text>
+<text x="636" y="537" fill="#162f44" font-size="17" font-weight="400" text-anchor="start">The front ends on a face on all five meshes.</text>
+<text x="636" y="560" fill="#456174" font-size="17" font-weight="400" text-anchor="start">Both error definitions give the same value.</text>
+</g></svg>

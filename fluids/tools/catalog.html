@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SOLAR · Fluid library</title>
+<style>
+:root{color-scheme:light;--ink:#152f42;--muted:#52697b;--sea:#006b69;--deep:#004b4a;--faint:#edf7f6;--edge:#d6e2e5;--orange:#ad481b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f4f7f8;font-variant-numeric:tabular-nums}
+header{color:white;background:var(--ink)}
+header>div,main{max-width:1360px;margin:auto;padding:0 30px}
+header>div{display:flex;align-items:center;gap:16px;min-height:71px}
+header strong{letter-spacing:3px;font-size:16px}
+header svg{width:33px;height:33px}
+header h1{font-size:17px;font-weight:480;color:#daeeee;margin:0;border-left:1px solid #688393;padding-left:18px}
+#totals{margin-left:auto;color:#c7dee2;font-size:14px}
+main{display:grid;grid-template-columns:minmax(260px,312px) minmax(0,1fr);gap:20px;padding-top:23px;padding-bottom:38px}
+section,aside{background:white;border:1px solid var(--edge);border-radius:13px}
+aside{align-self:start;padding:20px 11px 15px}
+section{padding:21px 25px}
+article{min-width:0}
+section+section{margin-top:17px}
+h2,h3,p{margin:0}
+h2{font-size:26px;line-height:1.22;letter-spacing:-.6px}
+h3{font-size:18px;letter-spacing:-.2px}
+p,small,.note{color:var(--muted)}
+p{font-size:14px}
+small,.note{font-size:13px}
+input,select,button{font:inherit;color:var(--ink);border:1px solid #c0d1d5;background:white;border-radius:7px;min-height:38px;padding:7px 12px;max-width:100%}
+button,summary,select{cursor:pointer}
+button:hover{background:var(--faint)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #21868b;outline-offset:2px}
+aside h3,aside>p,.search{margin:0 8px}
+.search{display:flex;gap:7px;margin-top:14px}
+input{width:100%;min-width:0}
+.search select{width:94px;padding:7px}
+aside p{line-height:1.45}
+.legend{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:19px 9px 7px}
+#choices button{width:100%;text-align:left;display:flex;align-items:center;gap:11px;border:1px solid transparent;padding:9px 8px;line-height:1.24;min-height:47px}
+#choices button[aria-pressed=true]{background:var(--faint);border-color:#8ac8c3;color:var(--deep)}
+.swatch{background:#688eae;border-radius:50%;width:9px;height:9px;flex:none}
+.swatch.oil{background:#c57c40}.swatch.gas{background:#83929f}.swatch.non_newtonian{background:#8368ae}.swatch.liquid{background:var(--sea)}
+#choices .id{font-size:14px;font-weight:525;overflow-wrap:anywhere}
+#choices .val{font-size:13px;margin-left:auto;white-space:nowrap;color:var(--muted)}
+#choices button[aria-pressed=true] .val{color:var(--sea);font-weight:650}
+aside .foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap}
+.eyebrow{font-size:12px;text-transform:uppercase;color:var(--sea);font-weight:720;letter-spacing:1.3px;margin-bottom:6px}
+#condition{font-size:14px;font-weight:570;color:var(--muted)}
+#name{margin-bottom:6px}
+#about{max-width:80ch}
+#properties{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;border-bottom:1px solid var(--edge);padding:17px 0}
+output{display:block;font-weight:650;font-size:23px;letter-spacing:-.25px;line-height:1.45}
+output small{font-weight:500;letter-spacing:0;color:var(--ink)}
+#curve{padding-top:14px}
+#curve h3{font-size:16px}
+#chart svg{display:block;width:100%;min-height:127px;overflow:visible}
+#probe{font-size:14px;color:var(--sea);font-weight:600}
+.range{display:flex;align-items:center;gap:12px}
+.range small{min-width:max-content}
+input[type=range]{accent-color:var(--sea);height:16px;min-height:16px;padding:0;margin:0}
+details{border-top:1px solid var(--edge);padding-top:11px;margin-top:15px}
+summary{font-size:14px;color:var(--sea);font-weight:600}
+#sources p{margin:9px 0;font-size:13px;overflow-wrap:anywhere}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:2px}
+#build h2{font-size:21px}
+#build>p{margin-top:6px}
+#pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-top:16px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13px;font-weight:550;min-width:0}
+label select{font-size:15px;font-weight:490;width:100%}
+#swap{font-size:20px;padding:3px 12px}
+#figures{display:flex;align-items:center;gap:24px;padding:9px 0 5px;justify-content:space-between}
+#figures svg{width:92px;flex:none}
+#figures>div{flex:auto}
+#figures output{font-size:21px}
+#figures .emph{color:var(--sea)}
+#save{color:white;border-color:var(--sea);background:var(--sea);font-weight:630;padding-right:17px;padding-left:17px}
+#save:hover{background:var(--deep)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#device{font-size:14px}
+pre{font:12.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;max-height:300px;overflow:auto;padding:13px 15px;border-radius:8px;background:#f2f6f8}
+#instructions p{margin:12px 0}
+#result{font-size:13px}
+#verified{margin-top:13px;background:var(--faint);border-radius:8px;padding:11px 14px;display:flex;align-items:center;gap:4px 19px;flex-wrap:wrap;color:var(--deep);font-size:14px}
+#verified strong{font-weight:680}
+#verified.failed{color:#7b411d;background:#fcf4e9}
+#unavailable{padding:15px;background:#fcf4e9;color:#7b411d;border-radius:7px}
+[hidden]{display:none!important}
+@media(max-width:1030px){header>div,main{padding-left:16px;padding-right:16px}main{gap:14px;grid-template-columns:265px minmax(0,1fr)}section{padding:20px}#figures{gap:10px}#figures svg{width:65px}#figures output,output{font-size:19px}#choices .id{font-size:13px}#properties{gap:8px}}
+@media(max-width:830px){header>div{min-height:57px;gap:10px}#totals{display:none}main{grid-template-columns:minmax(0,1fr);padding-top:14px}#choices{max-height:150px;overflow:auto}aside{padding:12px 10px}aside .foot{margin-top:6px;padding-top:6px}.search{margin-top:10px}.legend{margin-top:11px}#choices button{min-height:38px}#figures{flex-wrap:wrap}#figures svg{display:none}#pair{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}#swap{padding:2px 8px}}
+@media(max-width:520px){main{padding-left:9px;padding-right:9px}section{padding:16px 13px}header h1{padding-left:10px;font-size:15px}header strong{font-size:14px}header svg{width:26px}h2{font-size:22px}#properties{grid-template-columns:1fr 1fr}#properties>div:last-child{grid-column:span 2;display:flex;gap:10px;align-items:center}#properties>div:last-child output{font-size:15px}#figures{gap:8px 18px;padding:16px 0}.controls{margin-top:6px}#pair{grid-template-columns:1fr auto}#pair label:last-child{grid-column:1/-1}#chart svg{min-height:100px}#curve .row{margin-bottom:9px}}
+</style>
+</head>
+<body>
+<header><div>
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#95ddd2" stroke-width="2.2"/><path d="M3 20 Q12 12 20 20 T37 20 Q32 37 20 37 Q7 35 3 20" fill="#95ddd2"/><circle cx="24" cy="12" r="4" fill="#95ddd2"/></svg>
+<strong>SOLAR</strong><h1>Fluid library</h1><span id="totals"></span>
+</div></header>
+<main>
+<aside>
+<h3>Choose a fluid</h3>
+<div class="search">
+<input type="search" id="query" placeholder="Search records" aria-label="Search records">
+<select id="category" aria-label="Category"><option value="">All types</option><option value="oil">Oils</option><option value="gas">Gases</option><option value="water">Water</option><option value="liquid">Mixtures</option><option value="non_newtonian">Polymer</option></select>
+</div>
+<div class="legend"><span>Identifier</span><span>μ (mPa s) ↑</span></div>
+<div id="choices" aria-label="Fluids by dynamic viscosity"></div>
+<p class="foot">Values at 25 °C and 1 atm. Roth oils use 20 °C. The xanthan comparison uses 1 s⁻¹.</p>
+</aside>
+<article>
+<section>
+<div class="row"><div class="eyebrow" id="tag"></div><span id="condition"></span></div>
+<h2 id="name"></h2>
+<p id="about"></p>
+<div id="properties">
+<div><small>Density</small><output id="rho"></output></div>
+<div><small id="mulabel">Dynamic viscosity</small><output id="mu"></output></div>
+<div><small>Viscosity model</small><output id="model"></output></div>
+</div>
+<div id="curve">
+<div class="row"><h3 id="curveTitle"></h3><span id="probe"></span></div>
+<div id="chart"></div>
+<div class="range" id="slider"><small id="xmin"></small><input type="range" id="pick" min="0" value="0" aria-label="Inspect the viscosity curve"><small id="xmax"></small></div>
+<p id="limited"></p>
+</div>
+<details><summary>Source data and limits</summary><div id="sources"></div></details>
+</section>
+<section id="build">
+<h2>Build a stationary drop case</h2>
+<p>A 1 mm radius sphere in a closed axisymmetric tank. Gravity is off. The run lasts 5 ms.</p>
+<p id="unavailable" hidden></p>
+<div id="supported">
+<div id="pair">
+<label>Inside · phase 1<select id="inner"></select></label>
+<button id="swap" title="Swap phases" aria-label="Swap phases">⇄</button>
+<label>Outside · phase 2<select id="outer"></select></label>
+</div>
+<div id="figures">
+<svg viewBox="0 0 100 92" role="img" aria-label="Cross-section of phase 1 surrounded by phase 2, schematic"><rect x="1" y="1" width="98" height="90" rx="7" fill="#e1eff3"/><circle cx="50" cy="46" r="27" fill="#087672"/><g font-size="14" text-anchor="middle" font-weight="700"><text x="50" y="51" fill="white">1</text><text x="16" y="22" fill="#355774">2</text></g></svg>
+<div><small>Surface tension</small><output id="sigma"></output><small id="state"></small></div>
+<div><small>Density ratio</small><output id="ratio"></output><small>Inside / outside</small></div>
+<div><small>Expected pressure jump</small><output id="jump" class="emph"></output><small>Young–Laplace · 2σ/R</small></div>
+</div>
+<p id="pairNote"></p>
+<div id="verified" hidden><strong id="trial"></strong><span id="measured"></span><span id="error"></span></div>
+<details><summary>Inspect the solver input</summary><pre id="json"></pre></details>
+<div class="row" style="margin-top:16px">
+<div class="controls"><button id="save">Save case JSON</button><button id="copy">Copy JSON</button></div>
+<select id="device" aria-label="Compute device"><option value="cpu">CPU double</option><option value="gpu">Metal single</option></select>
+</div>
+<p id="result" role="status"></p>
+<details id="instructions"><summary>Build the grid and run in SOLAR</summary>
+<p>Put the JSON file in the repository root and open a terminal there. Use new output paths for repeat runs.</p>
+<pre id="commands"></pre><button id="copyCommands">Copy commands</button>
+<p>These commands generate a 32 × 64 four-block mesh. They read the bundled database, run the solver, and prepare a local field viewer. Inspect the run status before comparing the computed pressures with the equilibrium prediction.</p>
+</details>
+</div>
+</section>
+</article>
+</main>
+<script id="library" type="application/json">%%SOLAR_DATA%%</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {fluids,pairs}=JSON.parse($('library').textContent);
+const records=new Map(fluids.map(f=>[f.id,f]));
+const fmt=(v,d=5)=>Number(v.toPrecision(d)).toLocaleString('en-US',{maximumSignificantDigits:d});
+const celsius=T=>fmt(T-273.15,5)+' °C';
+const text=(id,value)=>{$(id).textContent=value};
+const show=(id,state)=>{$(id).hidden=!state};
+const options=(el,keys,selected)=>{el.replaceChildren(...keys.map(k=>new Option(k,k)));el.value=selected};
+const connect=id=>pairs.filter(p=>p.fluids.includes(id)).map(p=>p.fluids.find(f=>f!==id));
+let current='silicone_oil_1000',outside='air',active;
+function reading(id,value,unit){
+    const u=document.createElement('small');u.textContent=unit;$(id).replaceChildren(fmt(value)+' ',u);
+}
+function list(){
+    const filter=$('query').value.trim().toLowerCase(),category=$('category').value;
+    const el=$('choices');el.replaceChildren();
+    for(const f of fluids){
+        if(category&&f.category!==category) continue;
+        if(!(f.id+' '+f.name+' '+f.description).toLowerCase().includes(filter)) continue;
+        const b=document.createElement('button');
+        b.dataset.id=f.id;b.setAttribute('aria-pressed',String(f.id===current));b.title=f.name;
+        for(const [cls,val] of [['swatch '+f.category,''],['id',f.id],['val',fmt(f.state.mu*1000,4)]]){
+            const s=document.createElement('span');s.className=cls;s.textContent=val;b.append(s);
+        }
+        b.onclick=()=>choose(f.id,outside);el.append(b);
+    }
+    if(!el.children.length)el.textContent='No records match these filters.';
+}
+function citation(label,source){
+    const p=document.createElement('p'),b=document.createElement('b');
+    b.textContent=label+' · '+source.bounds.map(t=>fmt(t,6)).join('–')+' K. ';
+    p.append(b);
+    if(/^https?:\/\//.test(source.url)){
+        const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';
+        a.textContent=source.citation;p.append(a);
+    }else p.append(source.citation);
+    if(source.note)p.append(' '+source.note);
+    $('sources').append(p);
+}
+function commands(){
+    const d=$('device').value,n=active.name,base='runs/'+n+'-'+d,grid=base+'-grids';
+    const p=pairs.find(pair=>pair.cases[current]?.name===n);
+    const trial=p?.checks?.[current]?.[d];
+    show('verified',!!trial);
+    if(trial){
+        $('verified').classList.toggle('failed',!trial.passed);
+        text('trial',(d==='cpu'?'CPU':'Metal')+' test '+(trial.passed?'passed':'missed a limit')+' · '+trial.steps+' steps');
+        text('measured','Mean jump '+fmt(trial.jump,6)+' Pa');
+        text('error',fmt(trial.error*100,3)+'% error');
+    }
+    const cmd=['make -j4',
+        'mesh/bin/box oil_drop coarse '+grid+' --size .004 .008 --cells 32 64 --blocks 2 2 --side xmin=AXIS --side xmax=SLIP_WALL --side zmin=SLIP_WALL --side zmax=SLIP_WALL',
+        'mesh/bin/check '+grid+'/oil_drop/coarse',
+        'solver/bin/solar --database fluids/data --case '+n+'.json --grid '+grid+'/oil_drop/coarse --out '+base+' --device '+d,
+        'python3 solver/tools/viewer.py '+base+' --out '+base+'.html'];
+    text('commands',cmd.join('\n'));
+}
+function choose(id,other){
+    current=id;const f=records.get(id),partners=connect(id);
+    outside=partners.includes(other)?other:partners[0];
+    const p=pairs.find(x=>x.fluids.includes(id)&&x.fluids.includes(outside));
+    const point=p?p.states[id]:f.state;
+    text('tag',id.replaceAll('_',' '));text('name',f.name);
+    text('condition',celsius(point.T)+'  ·  101,325 Pa');
+    text('about',f.description);reading('rho',point.rho,'kg/m³');reading('mu',point.mu*1000,'mPa s');
+    text('mulabel',f.shear?'Viscosity at 1 s⁻¹':'Dynamic viscosity');
+    const models={power_sum:'Power sum',power_law_T:'Power law',carreau_yasuda:'Carreau–Yasuda',sutherland:'Sutherland',vogel:'Vogel',constant:'Constant',walther:'Walther'};
+    text('model',models[f.mu_model]||f.mu_model.replaceAll('_',' '));
+    $('sources').replaceChildren();
+    citation('Density',f.density);citation('Viscosity',f.viscosity);
+    if(p)citation('Surface tension with '+outside,p.source);
+    text('result','');list();
+    show('supported',!!p);show('unavailable',!p);
+    if(p){
+        options($('inner'),fluids.filter(g=>connect(g.id).length).map(g=>g.id),id);
+        options($('outer'),partners,outside);
+        active=p.cases[id];text('json',JSON.stringify(active,null,2)+'\n');
+        reading('sigma',1000*p.sigma,'mN/m');reading('jump',2*p.sigma/.001,'Pa');
+        text('ratio',fmt(point.rho/p.states[outside].rho,5));
+        text('state',celsius(p.T)+'  ·  1 atm');
+        text('pairNote','Outside fluid at this temperature · '+fmt(p.states[outside].rho)+' kg/m³  ·  '+fmt(1000*p.states[outside].mu)+' mPa s');
+        commands();
+    }else{
+        active=null;text('json','');text('commands','');
+        text('unavailable','No measured surface tension is bundled for '+id+'. Choose a different fluid to prepare a case using a documented pair.');
+    }
+    const samples=f.curve;
+    show('slider',samples.length>1);show('chart',samples.length>1);show('limited',samples.length<2);
+    text('limited','One temperature is documented for this liquid. Use that state for comparison.');
+    if(!samples.length){
+        text('curveTitle','Single-point viscosity');text('probe',celsius(point.T));return;
+    }
+    text('curveTitle',f.shear?'Viscosity and shear rate (log scale)':'Viscosity and temperature');
+    const xUnit=x=>f.shear?fmt(x,4)+' s⁻¹':celsius(x);
+    text('xmin',xUnit(samples[0][0]));text('xmax',xUnit(samples[samples.length-1][0]));
+    $('pick').max=samples.length-1;
+    const target=f.shear?1:point.T;
+    $('pick').value=samples.reduce((a,s,i)=>Math.abs(s[0]-target)<Math.abs(samples[a][0]-target)?i:a,0);
+    draw();
+}
+function draw(){
+    const f=records.get(current),points=f.curve;
+    if(!points.length)return;
+    const plot=$('chart'),width=Math.max(plot.clientWidth,245),h=151,x0=65,x1=width-12;
+    const j=Number($('pick').value),[x,y]=points[j],values=points.map(s=>Math.log10(s[1]*1000));
+    const ymin=Math.min(...values),ymax=Math.max(...values),span=ymax-ymin||1;
+    const unit=(f.shear?fmt(x,4)+' s⁻¹':celsius(x))+'  ·  '+fmt(y*1000,5)+' mPa s';
+    text('probe',unit);$('pick').setAttribute('aria-valuetext',unit);
+    const X=i=>x0+(x1-x0)*i/(points.length-1),Y=v=>h-17-(v-ymin)/span*(h-45);
+    function node(tag,attributes){
+        const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for(const [key,value] of Object.entries(attributes)) el.setAttribute(key,value);
+        return el;
+    }
+    const svg=node('svg',{viewBox:'0 0 '+width+' '+h,role:'img','aria-label':'Viscosity curve in mPa s on a logarithmic scale. '+unit});
+    const add=(tag,attributes,value)=>{const el=node(tag,attributes);if(value)el.textContent=value;svg.append(el)};
+    const line=values.map((v,i)=>X(i)+','+Y(v)).join(' ');
+    add('polygon',{points:x0+','+(h-17)+' '+line+' '+x1+','+(h-17),fill:'#e4f4f1'});
+    for(let k=0;k<4;k++){
+        const v=ymin+k*span/3,b=Y(v);
+        add('line',{x1:x0,x2:x1,y1:b,y2:b,stroke:'#cedfe2'});
+        add('text',{x:x0-8,y:b+4,'text-anchor':'end',fill:'#52697b','font-size':12},fmt(10**v,3));
+    }
+    add('text',{x:0,y:12,'font-size':11,fill:'#52697b'},'mPa s · log');
+    add('polyline',{points:line,fill:'none',stroke:'#006b69','stroke-width':2.5});
+    add('line',{x1:X(j),x2:X(j),y1:20,y2:h-15,stroke:'#ad481b','stroke-dasharray':'3 3'});
+    add('circle',{cx:X(j),cy:Y(values[j]),r:5,fill:'#ad481b',stroke:'white','stroke-width':1.6});
+    plot.replaceChildren(svg);
+    plot.onclick=e=>{
+        const ratio=(e.clientX-svg.getBoundingClientRect().left-x0)/(x1-x0);
+        $('pick').value=Math.round(Math.min(1,Math.max(0,ratio))*(values.length-1));draw();
+    };
+}
+async function copy(id){
+    const v=$(id).textContent;
+    try{await navigator.clipboard.writeText(v)}
+    catch(error){
+        const range=document.createRange();range.selectNodeContents($(id));
+        const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+        if(!document.execCommand('copy')){text('result','Text selected. Use your system copy command.');return}
+        selection.removeAllRanges();
+    }
+    text('result',id==='json'?'Case input copied.':'Commands copied.');
+}
+$('query').oninput=list;$('category').onchange=list;
+$('inner').onchange=e=>choose(e.target.value,outside);
+$('outer').onchange=e=>choose(current,e.target.value);
+$('swap').onclick=()=>choose(outside,current);
+$('pick').oninput=draw;$('device').onchange=commands;
+$('save').onclick=()=>{
+    const link=document.createElement('a'),blob=new Blob([$('json').textContent],{type:'application/json'});
+    link.href=URL.createObjectURL(blob);link.download=active.name+'.json';link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    text('result','Use '+link.download+' with the commands below.');
+    $('instructions').open=true;
+};
+$('copy').onclick=()=>{$('json').parentNode.open=true;copy('json')};
+$('copyCommands').onclick=()=>copy('commands');
+window.addEventListener('resize',draw);
+text('totals',fluids.length+' fluids  ·  '+pairs.length+' interfaces');
+choose(current,outside);
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "id": "air__water",
+  "fluids": [
+    "air",
+    "water"
+  ],
+  "kind": "gas-liquid",
+  "surface_tension": {
+    "model": "guggenheim",
+    "params": {
+      "sigma0": 0.2358,
+      "Tc": 647.096,
+      "n": 1.256,
+      "b": -0.625
+    },
+    "T_range": [273.16, 373.15],
+    "p_range": null,
+    "uncertainty": null,
+    "source": "iapws",
+    "provenance": "published",
+    "checks": [
+      {
+        "T": 273.16,
+        "p": 101325,
+        "value": 0.07564,
+        "rtol": 0.001,
+        "source": "iapws",
+        "independent": false
+      },
+      {
+        "T": 293.15,
+        "p": 101325,
+        "value": 0.07274,
+        "rtol": 0.001,
+        "source": "iapws",
+        "independent": false
+      },
+      {
+        "T": 298.15,
+        "p": 101325,
+        "value": 0.07198,
+        "rtol": 0.001,
+        "source": "iapws",
+        "independent": false
+      },
+      {
+        "T": 308.15,
+        "p": 101325,
+        "value": 0.07041,
+        "rtol": 0.001,
+        "source": "iapws",
+        "independent": false
+      }
+    ]
+  },
+  "diffusivity": null,
+  "miscible": false,
+  "contact_angles": [],
+  "sources": {
+    "iapws": {
+      "citation": "International Association for the Properties of Water and Steam, R1-76 (2014), surface tension of ordinary water, p. 3 and Table 1, experimental column.",
+      "url": "https://iapws.org/technical-guidance/release/Surf-H2O"
+    }
+  },
+  "notes": "Clean water against air near atmospheric pressure. Approximated by equilibrium water against its pure vapor. No contamination or adsorption corrections."
+}

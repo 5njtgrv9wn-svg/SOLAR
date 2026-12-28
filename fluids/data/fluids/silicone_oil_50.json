@@ -1,0 +1,184 @@
+{
+  "id": "silicone_oil_50",
+  "name": "Shin-Etsu KF-96-50cs",
+  "category": "oil",
+  "phase": "liquid",
+  "description": "Polydimethylsiloxane, nominal 50 cSt at 298.15 K.",
+  "properties": {
+    "density": {
+      "model": "polynomial",
+      "params": {
+        "a": [938.9469534065258, -0.848269804900625],
+        "T_ref": 323.15
+      },
+      "T_range": [273.15, 373.15],
+      "p_range": [101325, 101325],
+      "uncertainty": null,
+      "source": "kf",
+      "provenance": "fitted",
+      "fit_points": [
+        [273.15, 982],
+        [298.15, 960],
+        [323.15, 938],
+        [373.15, 897]
+      ],
+      "checks": [
+        {
+          "T": 273.15,
+          "p": 101325,
+          "value": 982,
+          "rtol": 0.003,
+          "source": "kf",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 960,
+          "rtol": 0.003,
+          "source": "kf",
+          "independent": false
+        },
+        {
+          "T": 323.15,
+          "p": 101325,
+          "value": 938,
+          "rtol": 0.003,
+          "source": "kf",
+          "independent": false
+        },
+        {
+          "T": 373.15,
+          "p": 101325,
+          "value": 897,
+          "rtol": 0.003,
+          "source": "kf",
+          "independent": false
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "vogel",
+      "params": {
+        "A": 0.00016897994009572315,
+        "B": 1540.7325758767804,
+        "C": 25.98071621757812
+      },
+      "T_range": [273.15, 373.15],
+      "p_range": [101325, 101325],
+      "uncertainty": null,
+      "source": "kf",
+      "provenance": "fitted",
+      "fit_points": [
+        [273.15, 0.086416],
+        [298.15, 0.048],
+        [323.15, 0.030485],
+        [373.15, 0.0142623]
+      ],
+      "checks": [
+        {
+          "T": 273.15,
+          "p": 101325,
+          "value": 0.086416,
+          "rtol": 0.015,
+          "source": "kf",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.048,
+          "rtol": 0.015,
+          "source": "kf",
+          "independent": false
+        },
+        {
+          "T": 323.15,
+          "p": 101325,
+          "value": 0.030485,
+          "rtol": 0.015,
+          "source": "kf",
+          "independent": false
+        },
+        {
+          "T": 373.15,
+          "p": 101325,
+          "value": 0.0142623,
+          "rtol": 0.015,
+          "source": "kf",
+          "independent": false
+        }
+      ]
+    },
+    "heat_capacity": {
+      "model": "constant",
+      "params": {
+        "value": 1500
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "uncertainty": null,
+      "provenance": "published",
+      "source": "kf",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 1500,
+          "rtol": 0.002,
+          "source": "kf",
+          "independent": false
+        }
+      ]
+    },
+    "thermal_conductivity": {
+      "model": "constant",
+      "params": {
+        "value": 0.15
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "uncertainty": null,
+      "provenance": "published",
+      "source": "kf",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.15,
+          "rtol": 0.002,
+          "source": "kf",
+          "independent": false
+        }
+      ]
+    }
+  },
+  "sources": {
+    "kf": {
+      "citation": "Shin-Etsu, KF-96 Performance Test Results, §3 general characteristics table at 25 °C, Table 1 (kinematic viscosity), Table 5 (specific gravity t/4 °C), §§16 and 18.",
+      "url": "https://www.shinetsusilicone-global.com/catalog/pdf/kf96_e.pdf"
+    }
+  },
+  "notes": "Specific gravity times 1000 approximates density. Dynamic viscosity equals this density times the kinematic viscosity. Manufacturer typical data at ambient pressure. Checks reuse the published points. Acoustic speed is available only at 303.15 K.",
+  "speed_of_sound": {
+    "model": "constant",
+    "params": {
+      "value": 981.6
+    },
+    "T_range": [303.15, 303.15],
+    "p_range": [101325, 101325],
+    "uncertainty": null,
+    "source": "kf",
+    "provenance": "published",
+    "checks": [
+      {
+        "T": 303.15,
+        "p": 101325,
+        "value": 981.6,
+        "rtol": 0.002,
+        "source": "kf",
+        "independent": false
+      }
+    ]
+  }
+}

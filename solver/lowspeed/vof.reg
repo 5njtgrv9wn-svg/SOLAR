@@ -1,0 +1,4 @@
+REG(vof_flux)
+REG(vof_update)
+REG(vof_curvature)
+REG(vof_face)

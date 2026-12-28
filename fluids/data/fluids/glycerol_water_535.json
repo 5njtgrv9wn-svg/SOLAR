@@ -1,0 +1,78 @@
+{
+  "id": "glycerol_water_535",
+  "name": "Glycerol in water, 53.5 wt%",
+  "category": "liquid",
+  "phase": "liquid",
+  "description": "Aqueous drop solution prepared with purified water to match the refractive index of KF-96-300cs silicone oil.",
+  "properties": {
+    "density": {
+      "model": "constant",
+      "params": {
+        "value": 1132
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "source": "hosokawa2017",
+      "provenance": "published",
+      "uncertainty": "The authors give no separate density uncertainty.",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 1132,
+          "rtol": 1e-06,
+          "source": "hosokawa2017",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 1132,
+          "rtol": 1e-06,
+          "source": "hosokawa2024",
+          "independent": false
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "constant",
+      "params": {
+        "value": 0.00613
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "source": "hosokawa2017",
+      "provenance": "published",
+      "uncertainty": "The authors give no separate dynamic viscosity uncertainty.",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.00613,
+          "rtol": 1e-06,
+          "source": "hosokawa2017",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.00613,
+          "rtol": 1e-06,
+          "source": "hosokawa2024",
+          "independent": false
+        }
+      ]
+    }
+  },
+  "sources": {
+    "hosokawa2017": {
+      "citation": "S. Hosokawa, Y. Masukura, K. Hayashi and A. Tomiyama (2017), Int. J. Multiphase Flow 97, 157–167, §3. Bulk properties in the settling-drop experiment at 25 °C.",
+      "url": "https://doi.org/10.1016/j.ijmultiphaseflow.2017.08.007"
+    },
+    "hosokawa2024": {
+      "citation": "S. Hosokawa, K. Uemoto and K. Hayashi (2024), 21st Lisbon Laser Symposium, §2, p. 4. The same research group reports the same bulk properties at 25 °C.",
+      "url": "https://www.lisbonsymposia.org/_files/ugd/2a3ff9_a155cc22bef548b5b186cbd6000c429d.pdf#page=4"
+    }
+  },
+  "notes": "The 2017 Case 1 drop contained 53.5% glycerol by mass, Rhodamine B and silica tracers, with no added Triton X-100. The test temperature was 25 ± 0.5 °C. The pressure is nominal ambient. Both checks verify transcription of the same group's reported values."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "dambreak",
+  "mode": "lowspeed",
+  "grid": "dambreak",
+  "fluids": ["water", "air"],
+  "T": 293.15,
+  "p_abs": 101325,
+  "gravity": [0, 0, -9.81],
+  "initial": {
+    "background": "air",
+    "shapes": [
+      {"type": "box", "min": [0, 0, 0], "max": [0.05715, 0, 0.05715], "fluid": "water"}
+    ],
+    "velocity": [0, 0, 0],
+    "pressure": 0
+  },
+  "boundaries": {
+    "rear": {"contact_angle_deg": 90},
+    "bed": {"contact_angle_deg": 90},
+    "end": {"contact_angle_deg": 90},
+    "top": {"pressure": 0, "fluid": "air"}
+  },
+  "t_end": 0.25,
+  "dt_max": 0.001,
+  "cfl": 0.30,
+  "capillary_factor": 0.4,
+  "max_steps": 6000,
+  "output": {"every": 0.025, "history_every": 1, "probes": []},
+  "reference": ["dambreak.csv"]
+}

@@ -1,0 +1,13 @@
+# Mach 1.22, 50 mm helium cylinder in air. See docs/research/03-compressible.md.
+# Speeds from Haas and Sturtevant, J. Fluid Mech. 181 (1987), Table 2, cylinder.
+# https://authors.library.caltech.edu/records/t7qth-xcj88
+# Time windows and rounded absolute errors from Coralic and Colonius, JCP 274 (2014), Table 2.
+# https://www.its.caltech.edu/~colonius/pdfs/CoralicColonius2014.pdf#page=13
+# t=0 at first shock contact with the upstream rim. All selected features travel to decreasing x.
+feature,start_us,end_us,speed_m_s,error_m_s
+incident,-60,0,410,41
+refracted,0,52,900,90
+transmitted,52,240,393,39
+upstream,10,52,170,17
+downstream,140,240,145,15
+jet,140,240,230,23

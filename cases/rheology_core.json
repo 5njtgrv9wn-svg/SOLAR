@@ -1,0 +1,20 @@
+{
+  "name": "rheology_core",
+  "mode": "lowspeed",
+  "axisymmetric": true,
+  "grid": "rheology_pipe",
+  "fluids": ["xanthan_0p3", "silicone_oil_10000"],
+  "T": 298.15,
+  "p_abs": 101325,
+  "sigma": {"xanthan_0p3|silicone_oil_10000": 0},
+  "gravity": [0, 0, 0.2],
+  "initial": {
+    "background": "silicone_oil_10000",
+    "shapes": [{"type": "halfspace", "point": [0.005, 0, 0], "normal": [1, 0, 0], "fluid": "xanthan_0p3"}],
+    "velocity": [0, 0, 0], "pressure": 0
+  },
+  "t_end": 0.10,
+  "dt_max": 0.0005,
+  "output": {"every": 0.05, "probes": [[0, 0, 0.00125], [0.0075, 0, 0.00125]]},
+  "reference": []
+}

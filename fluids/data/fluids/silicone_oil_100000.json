@@ -1,0 +1,83 @@
+{
+  "id": "silicone_oil_100000",
+  "name": "Clearco PSF-100,000cSt",
+  "category": "oil",
+  "phase": "liquid",
+  "description": "Linear PDMS, nominal 100000 cSt at 298.15 K.",
+  "properties": {
+    "density": {
+      "model": "constant",
+      "params": {
+        "value": 977
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "uncertainty": null,
+      "source": "paper",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 977,
+          "rtol": 0.002,
+          "source": "paper",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 977,
+          "rtol": 0.002,
+          "source": "sheet",
+          "independent": false
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "constant",
+      "params": {
+        "value": 97.7
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "uncertainty": null,
+      "source": "paper",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 97.7,
+          "rtol": 0.002,
+          "source": "paper",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 97.7,
+          "rtol": 0.002,
+          "source": "list",
+          "basis": "Use 100000 cSt from the grade list and specific gravity 0.977 from the grade-specific sheet, approximated as 977 kg/m³ for the SI conversion.",
+          "independent": false
+        }
+      ]
+    }
+  },
+  "sources": {
+    "sheet": {
+      "citation": "Clearco Products, PSF-100,000cSt silicone fluid, technical data sheet, p. 1.",
+      "url": "https://www.clearcoproducts.com/wp-content/uploads/2025/08/TDS-PSF-100000cSt-Silicone-Fluid.pdf"
+    },
+    "list": {
+      "citation": "Clearco Products, pure silicone fluids, grade viscosity at 25 C and specific gravity.",
+      "url": "https://www.clearcoproducts.com/product/high-viscosity-pure-silicone-fluids/"
+    },
+    "paper": {
+      "citation": "Langley and Thoroddsen (2019), JFM 878 R2, Table 1, Clearco grade properties from supplier.",
+      "url": "https://doi.org/10.1017/jfm.2019.682"
+    }
+  },
+  "notes": "Only the nominal grade at 298.15 K and ambient pressure. Low-shear Newtonian approximation. No measured shear limits, elastic stresses or batch variation. Both references use supplier values. The second viscosity check combines catalog grade and data-sheet density. The general list gives 0.975 for specific gravity. The grade-specific sheet and JFM table agree on 0.977."
+}

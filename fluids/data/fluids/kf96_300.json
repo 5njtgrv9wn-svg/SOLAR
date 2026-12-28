@@ -1,0 +1,78 @@
+{
+  "id": "kf96_300",
+  "name": "Shin-Etsu KF-96-300cs silicone oil",
+  "category": "oil",
+  "phase": "liquid",
+  "description": "Continuous liquid in the settling experiments with 53.5 wt% glycerol drops.",
+  "properties": {
+    "density": {
+      "model": "constant",
+      "params": {
+        "value": 967
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "source": "hosokawa2017",
+      "provenance": "published",
+      "uncertainty": "The authors give no separate density uncertainty.",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 967,
+          "rtol": 1e-06,
+          "source": "hosokawa2017",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 967,
+          "rtol": 1e-06,
+          "source": "hosokawa2024",
+          "independent": false
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "constant",
+      "params": {
+        "value": 0.299
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "source": "hosokawa2017",
+      "provenance": "published",
+      "uncertainty": "The authors give no separate dynamic viscosity uncertainty.",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.299,
+          "rtol": 1e-06,
+          "source": "hosokawa2017",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.299,
+          "rtol": 1e-06,
+          "source": "hosokawa2024",
+          "independent": false
+        }
+      ]
+    }
+  },
+  "sources": {
+    "hosokawa2017": {
+      "citation": "S. Hosokawa, Y. Masukura, K. Hayashi and A. Tomiyama (2017), Int. J. Multiphase Flow 97, 157–167, §3. Bulk properties in the settling-drop experiment at 25 °C.",
+      "url": "https://doi.org/10.1016/j.ijmultiphaseflow.2017.08.007"
+    },
+    "hosokawa2024": {
+      "citation": "S. Hosokawa, K. Uemoto and K. Hayashi (2024), 21st Lisbon Laser Symposium, §2, p. 4. The same research group reports the same bulk properties at 25 °C.",
+      "url": "https://www.lisbonsymposia.org/_files/ugd/2a3ff9_a155cc22bef548b5b186cbd6000c429d.pdf#page=4"
+    }
+  },
+  "notes": "Use the reported dynamic viscosity of 299 mPa s directly. The grade number denotes nominal kinematic viscosity. The experiment used silica tracers in the oil. The test temperature was 25 ± 0.5 °C. The pressure is nominal ambient. Both checks verify transcription of the same group's reported values."
+}

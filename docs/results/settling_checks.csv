@@ -1,0 +1,5 @@
+variant,change_rel,limit,passed
+fine,0.0053002351587,0.03,True
+half,0.0024508836786,0.01,True
+wide,0.0045663524213,0.02,True
+long,0.00043527606503,0.02,True

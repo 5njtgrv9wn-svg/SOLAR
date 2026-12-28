@@ -1,0 +1,16 @@
+{
+  "name": "hysing1",
+  "mode": "lowspeed",
+  "grid": "tank",
+  "fluids": ["air", "water"],
+  "T": 293.15,
+  "overrides": {"air": {"rho": 100, "mu": 1}, "water": {"rho": 1000, "mu": 10}},
+  "gravity": [0, 0, -0.98],
+  "sigma": {"air|water": 24.5},
+  "initial": {"background": "water", "velocity": [0, 0, 0], "pressure": 0,
+              "shapes": [{"type": "sphere", "center": [0.5, 0, 0.5], "radius": 0.25, "fluid": "air"}]},
+  "t_end": 3.0,
+  "dt_max": 0.003125,
+  "output": {"every": 0.25, "probes": [[0.5,0,0.5],[0.5,0,1.0]]},
+  "reference": ["hysing.csv"]
+}

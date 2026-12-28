@@ -1,0 +1,5 @@
+# Hosokawa et al. (2017), Int J Multiphase Flow 97, Table 1, case 1 with no added surfactant.
+# https://da.lib.kobe-u.ac.jp/da/kernel/90004649/90004649.pdf#page=23
+# Positive-downward speed. The tabulated values are converted to SI.
+case,diameter_m,velocity_m_s
+1,0.0083,0.0275

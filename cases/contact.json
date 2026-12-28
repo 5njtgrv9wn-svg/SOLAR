@@ -1,0 +1,68 @@
+{
+  "name": "contact",
+  "mode": "compressible",
+  "grid": "tube",
+  "order": 2,
+  "fluids": [
+    "water",
+    "air"
+  ],
+  "eos": {
+    "water": {
+      "gamma": 6.12,
+      "p_inf": 343000000.0
+    },
+    "air": {
+      "gamma": 1.4,
+      "p_inf": 0.0
+    }
+  },
+  "initial": {
+    "background": {
+      "m1": 0,
+      "m2": 1.204,
+      "alpha1": 0,
+      "velocity": [
+        10,
+        0,
+        0
+      ],
+      "pressure": 101325
+    },
+    "regions": [
+      {
+        "shape": {
+          "type": "halfspace",
+          "point": [
+            0.5,
+            0,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ]
+        },
+        "state": {
+          "m1": 1000,
+          "m2": 0,
+          "alpha1": 1,
+          "velocity": [
+            10,
+            0,
+            0
+          ],
+          "pressure": 101325
+        }
+      }
+    ]
+  },
+  "t_end": 0.00025,
+  "cfl": 0.4,
+  "output": {
+    "every": 6.25e-05,
+    "history_every": 10,
+    "probes": []
+  }
+}

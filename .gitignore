@@ -1,0 +1,9 @@
+grids/
+runs/
+bin/
+build/
+.venv/
+__pycache__/
+*.o
+*.d
+.DS_Store

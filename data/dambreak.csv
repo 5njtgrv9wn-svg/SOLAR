@@ -1,0 +1,12 @@
+# Selected mean arrivals from J. C. Martin and W. J. Moyce (1952), Part IV, Table 1, p. 316.
+# https://www.math.ntu.edu.tw/~shyue/orch08/benchmarks/lowmach/broken-dam/91519.pdf#page=6
+# Rectangular plane release n^2=1, a=2.25 inches. Printed Z=x/a and T=t*sqrt(g/a) are dimensionless.
+# SI columns are conversions, with a=0.05715 m and g=9.81 m/s^2. Travel time starts at Z=1.44.
+Z,T_mean,x_m,travel_s
+1.44,0.80,0.08229600,0.0000000000
+1.89,1.14,0.10801350,0.0259509064
+2.33,1.45,0.13315950,0.0496120269
+2.78,1.76,0.15887700,0.0732731474
+3.22,2.07,0.18402300,0.0969342679
+3.67,2.40,0.20974050,0.1221219123
+4.11,2.71,0.23488650,0.1457830328

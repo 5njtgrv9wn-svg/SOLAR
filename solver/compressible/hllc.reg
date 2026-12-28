@@ -1,0 +1,4 @@
+REG(shock_primitive)
+REG(shock_flux)
+REG(shock_update)
+REG(shock_report)

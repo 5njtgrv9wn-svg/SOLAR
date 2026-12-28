@@ -1,0 +1,4 @@
+run,blocks,cells,steps,rms_over_L,last_abs_over_L,rms_vs_coarse_cpu,peak_rel_balance,net_water_in_m3,peak_div_s_inv,pressure_misses,viscous_misses,passed
+coarse-cpu,1,3072,369,0.04678486873,0.09116325694,,4.899442396e-13,0,3.312205327e-08,0,0,True
+medium-cpu,3,12288,710,0.04511693357,0.08784166444,0.001992155447,1.520366387e-13,0,7.050622514e-08,0,0,True
+coarse-gpu,1,3072,369,0.0467558122,0.09112338334,3.650442262e-05,6.875279041e-09,0,0.00129532814,0,0,True

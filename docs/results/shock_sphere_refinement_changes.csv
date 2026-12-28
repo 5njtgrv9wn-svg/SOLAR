@@ -1,0 +1,9 @@
+series,level,cfl,incident_input_m_s,speed_m_s,threshold_span_m_s,mesh_change_m_s,cfl_change_m_s,input_change_m_s,numerical_issues,feature_issues
+mix430_medium,medium,0.4,430,237.10005731,21.375494794,,,,,outside experimental band
+mix420_medium,medium,0.4,420,211.77510175,20.552039449,,,-25.324955562,,outside experimental band
+mix430_fine,fine,0.4,430,239.5157016,17.344121183,2.4156442852,,,,outside experimental band
+mix420_fine,fine,0.4,420,213.72098082,16.873374456,1.9458790646,,-25.794720783,,outside experimental band
+mix430_fine_half,fine,0.2,430,239.51266923,17.341079296,,-0.0030323720125,,,outside experimental band
+mix420_fine_half,fine,0.2,420,213.71930365,16.871639837,,-0.0016771669386,-25.793365578,,outside experimental band
+mix430_extra,extra,0.4,430,241.49734614,13.402766324,1.9816445454,,,,outside experimental band
+mix420_extra,extra,0.4,420,215.47541394,13.185320542,1.7544331286,,-26.0219322,,outside experimental band

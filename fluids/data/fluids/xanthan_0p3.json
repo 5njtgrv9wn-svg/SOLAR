@@ -1,0 +1,98 @@
+{
+  "id": "xanthan_0p3",
+  "name": "Xanthan gum in water, 0.3 wt%",
+  "category": "non_newtonian",
+  "phase": "liquid",
+  "description": "Sigma G1253 at 0.3 wt% in deionized water near pH 7. Cone-plate steady shear at 298.15 K.",
+  "properties": {
+    "density": {
+      "model": "constant",
+      "params": {
+        "value": 1000
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "uncertainty": "Order-of-magnitude estimate by the authors for inertial scaling.",
+      "source": "chun",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 1000,
+          "rtol": 0.002,
+          "source": "chun",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 997.047013,
+          "rtol": 0.005,
+          "source": "water",
+          "independent": false,
+          "basis": "Solvent only. Consistency check for the dilute approximation."
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "carreau_yasuda",
+      "params": {
+        "mu0": 4.5,
+        "mu_inf": 0.0002,
+        "n": 0.36,
+        "a": 2,
+        "lambda": 18.0
+      },
+      "T_range": [298.15, 298.15],
+      "p_range": [101325, 101325],
+      "uncertainty": "Figure 2's printed high-shear viscosity and its reported viscosity ratio disagree by a factor of ten. Use the dimensional parameters of Eq. 1. Graphical checks are approximate.",
+      "source": "chun",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 4.3,
+          "rtol": 0.15,
+          "source": "chun",
+          "independent": false,
+          "shear_rate": 0.01,
+          "basis": "Visual reading of blue points in Fig. 2 on logarithmic axes."
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.65,
+          "rtol": 0.15,
+          "source": "chun",
+          "independent": false,
+          "shear_rate": 1,
+          "basis": "Visual reading of blue points in Fig. 2 on logarithmic axes."
+        },
+        {
+          "T": 298.15,
+          "p": 101325,
+          "value": 0.04,
+          "rtol": 0.15,
+          "source": "chun",
+          "independent": false,
+          "shear_rate": 100,
+          "basis": "Visual reading of blue points in Fig. 2 on logarithmic axes."
+        }
+      ],
+      "shear_range": [0.01, 1000]
+    }
+  },
+  "sources": {
+    "chun": {
+      "citation": "Chun, Boyko, Christov and Feng (2024), arXiv 2401.05513v2, Sec. III.C and Fig. 2, density approximation in Sec. IV.",
+      "url": "https://arxiv.org/pdf/2401.05513v2#page=4"
+    },
+    "water": {
+      "citation": "IAPWS SR6-08(2011) Table 8. Solvent density for comparison only.",
+      "url": "https://iapws.org/technical-guidance/release/LiquidWater"
+    }
+  },
+  "notes": "Carreau fit to steady shear only. No viscoelastic stresses. The density is the authors’ approximation, compared with the solvent limit. Values read from the logarithmic plot are screening checks only. Use the four printed dimensional fit parameters in Fig. 2. Their ratio mu_inf/mu0 = 4.44e-5 differs from the stated beta = 4.44e-4 used for the critical Carreau number on page 5. The asymptotic plateau needs clarification before high-shear extrapolation."
+}

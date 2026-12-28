@@ -1,0 +1,185 @@
+{
+  "id": "helium",
+  "name": "Helium",
+  "category": "gas",
+  "phase": "gas",
+  "description": "Monatomic dilute helium near atmospheric pressure.",
+  "molar_mass": 0.004002602,
+  "properties": {
+    "density": {
+      "model": "ideal_gas",
+      "params": {
+        "R": 2077.0
+      },
+      "T_range": [200, 500],
+      "p_range": [100000, 101325],
+      "uncertainty": null,
+      "source": "nasa",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 200,
+          "p": 100000.0,
+          "value": 0.24053,
+          "rtol": 0.002,
+          "source": "huber",
+          "independent": true
+        },
+        {
+          "T": 300,
+          "p": 100000.0,
+          "value": 0.16039,
+          "rtol": 0.002,
+          "source": "huber",
+          "independent": true
+        },
+        {
+          "T": 500,
+          "p": 100000.0,
+          "value": 0.096255,
+          "rtol": 0.002,
+          "source": "huber",
+          "independent": true
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "power_law_T",
+      "params": {
+        "ref": 1.5134e-05,
+        "T0": 200,
+        "n": 0.6842945381920832
+      },
+      "T_range": [200, 500],
+      "p_range": [100000, 101325],
+      "uncertainty": null,
+      "source": "huber",
+      "provenance": "fitted",
+      "checks": [
+        {
+          "T": 300,
+          "p": 100000.0,
+          "value": 1.9912e-05,
+          "rtol": 0.005,
+          "source": "huber",
+          "independent": false
+        },
+        {
+          "T": 298.15,
+          "p": 100000.0,
+          "value": 1.98253e-05,
+          "rtol": 0.005,
+          "source": "huber",
+          "independent": false,
+          "basis": "Cencek et al. dilute limit as given by Huber and Friend"
+        }
+      ],
+      "fit_points": [
+        [200, 1.5134e-05],
+        [500, 2.8331e-05]
+      ]
+    },
+    "thermal_conductivity": {
+      "model": "power_law_T",
+      "params": {
+        "ref": 0.1178749425,
+        "T0": 200,
+        "n": 0.6842945381920832
+      },
+      "T_range": [200, 500],
+      "p_range": [100000, 101325],
+      "uncertainty": null,
+      "source": "huber",
+      "provenance": "fitted",
+      "checks": [
+        {
+          "T": 298.15,
+          "p": 100000.0,
+          "value": 0.1550008,
+          "rtol": 0.01,
+          "source": "assael",
+          "independent": true
+        }
+      ],
+      "fit_points": [
+        [200, 0.1178749425],
+        [500, 0.22066307625]
+      ]
+    },
+    "heat_capacity": {
+      "model": "constant",
+      "params": {
+        "value": 5192.5
+      },
+      "T_range": [200, 500],
+      "p_range": [100000, 101325],
+      "uncertainty": null,
+      "source": "nasa",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 300,
+          "p": 100000.0,
+          "value": 5193,
+          "rtol": 0.002,
+          "source": "nasa",
+          "independent": false
+        }
+      ]
+    }
+  },
+  "sources": {
+    "huber": {
+      "citation": "Huber and Friend, Int. J. Thermophys. 47, 169 (2026), Tables 2 and 9, 0.1 MPa. Converted to SI and interpolated by a two-point power law. CC BY 4.0.",
+      "url": "https://doi.org/10.1007/s10765-026-03816-5",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "nasa": {
+      "citation": "Daigle et al., Temperature Stratification in a Cryogenic Fuel Tank, NASA 20140004902, Appendix C Table 1, helium R, gamma and cp.",
+      "url": "https://ntrs.nasa.gov/api/citations/20140004902/downloads/20140004902.pdf#page=24"
+    },
+    "kinetic": {
+      "citation": "NASA CR 4755 (1996), Eqs. 58 and 60d. Use only the monatomic relation k = (15/4) R mu.",
+      "url": "https://ntrs.nasa.gov/api/citations/19960054368/downloads/19960054368.pdf#page=26"
+    },
+    "shock": {
+      "citation": "Coralic and Colonius, J. Comput. Phys. 274 (2014), Table 1. Helium sound speed at normal temperature and pressure, taken as 293.15 K.",
+      "url": "https://www.its.caltech.edu/~colonius/pdfs/CoralicColonius2014.pdf#page=4"
+    },
+    "assael": {
+      "citation": "Assael et al. (2018), JPCRD 47, 021501, Table 1. Helium conductivity at 25 °C and 0.1 MPa, for comparison.",
+      "url": "https://doi.org/10.1063/1.5036625"
+    }
+  },
+  "eos": {
+    "type": "ideal_gas",
+    "gamma": 1.6666666666666667,
+    "R": 2077.0,
+    "source": "nasa",
+    "fitted": "Monatomic gas approximation. Use the explicit benchmark gamma of 1.67 for the published cylinder test."
+  },
+  "speed_of_sound": {
+    "model": "power_law_T",
+    "params": {
+      "ref": 1019.0682018393078,
+      "T0": 300,
+      "n": 0.5
+    },
+    "T_range": [200, 500],
+    "p_range": [100000, 101325],
+    "uncertainty": null,
+    "source": "nasa",
+    "provenance": "published",
+    "checks": [
+      {
+        "T": 293.15,
+        "p": 101325,
+        "value": 1008,
+        "rtol": 0.002,
+        "source": "shock",
+        "independent": true
+      }
+    ]
+  },
+  "notes": "Viscosity fit to two 0.1 MPa points from the CC BY 4.0 article. Conductivity from the monatomic approximation k = (15/4) R mu of kinetic. Pressure increments to one atmosphere ignored in transport. The viscosity assessment includes comparison with the dilute-limit value near 298 K. No cryogenic extension."
+}

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>SOLAR · Interface in three dimensions</title>
+<style>
+:root{color-scheme:light;--paper:#f4f7f8;--card:#fff;--ink:#112b3b;--sub:#496375;--edge:#d2dfe4;--teal:#006e70;--on:#fff;--tint:#e8f6f4}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0d171f;--card:#142430;--ink:#eff9fa;--sub:#acc3cf;--edge:#344b5b;--teal:#6ed7ce;--on:#09282b;--tint:#143938}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.45 system-ui,-apple-system,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1310px;margin:auto;padding:22px clamp(12px,3.3vw,46px) 20px}
+header,.row,.actions,.transport,.controls{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:clamp(22px,2.2vw,30px);line-height:1.25;letter-spacing:-.03em;margin:0;font-weight:650}
+.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:13px;letter-spacing:.15em;color:var(--teal);margin-bottom:5px}
+.brand svg{width:30px;height:18px}
+label,.minor,.note{color:var(--sub);font-size:13px}
+select,button,input{font:inherit;color:inherit;min-width:0;accent-color:var(--teal)}
+select,button{border:1px solid var(--edge);background:var(--card);border-radius:8px;padding:9px 12px;min-height:40px;cursor:pointer}
+button:hover{background:var(--tint)}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--tint);color:var(--teal);border-color:var(--teal)}
+button svg{display:block;width:18px;height:18px;fill:currentColor}
+button.primary{min-width:82px;color:var(--on);background:var(--teal);font-weight:600;border-color:var(--teal)}
+input[type=range]{width:100%;margin:0;height:26px;cursor:ew-resize}
+select{font-size:14px}
+.pick{display:flex;flex-direction:column;gap:5px;max-width:100%}
+.pick select{max-width:100%;text-overflow:ellipsis}
+.viewer{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--edge)}
+.scene{position:relative;overflow:hidden;height:clamp(380px,58vh,720px);background:radial-gradient(ellipse at 51% 48%,#183948 0%,#0d2534 48%,#081621 100%);color:#efffff}
+.canvas{display:block;position:absolute;width:100%;height:100%;inset:0}
+#volume{touch-action:none;cursor:grab}
+#volume:active{cursor:grabbing}
+#marks,.legend,.info,.tip{pointer-events:none}
+.info{position:absolute;top:20px;left:23px}
+#sample{font-weight:600;letter-spacing:-.03em;font-size:26px}
+#iter,.tip,.legend{font-size:13px;color:#bdd2dc}
+.tip{position:absolute;right:22px;bottom:18px}
+.legend{position:absolute;right:24px;top:23px;text-align:right}
+#unit{font-size:14px;color:#e6fafa;margin-bottom:6px}
+#bar{height:6px;border-radius:3px;width:162px;background:linear-gradient(to right,#4c66aa 0%,#12b5c2 33.33%,#efd866 66.67%,#f16c41)}
+#limits{justify-content:space-between;margin-top:4px}
+#busy{position:absolute;top:50%;left:50%;color:#bed5e0;transform:translate(-50%,-50%);pointer-events:none}
+#error{margin:12px 0;font-weight:600;background:var(--card);border-left:3px solid #ce6136;padding:12px}
+.controls{padding:16px 22px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--edge)}
+.actions{gap:7px}
+.transport{padding:15px 22px;gap:15px}
+#scrub{flex:1}
+#number{min-width:55px;text-align:right}
+.meters{flex:1;min-width:176px;max-width:270px;gap:5px;display:flex;align-items:center}
+.meters label{display:flex;min-width:90px;gap:7px}
+.meters output{font-weight:660;color:var(--ink)}
+.meters input{flex:1}
+.controls .row{gap:8px;flex-wrap:wrap}
+.note{margin:12px 3px 0}
+footer{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#grid{font-weight:550;color:var(--ink)}
+#reflection{font-size:13px;color:#dfedf1}
+#camera{min-width:93px}
+@media(max-width:810px){.scene{height:clamp(378px,58vh,560px)}.transport,.controls{padding:12px 14px;gap:10px}
+.meters{flex-basis:230px;max-width:none}.tip{display:none}.controls .row{gap:6px}
+#sample{font-size:22px}.legend{right:14px;top:16px}#unit{font-size:13px}#bar{width:130px}.info{left:14px;top:12px}
+header{gap:10px;margin-bottom:14px}.pick{width:100%}.pick select,select{font-size:16px}
+footer{display:block}main{padding-top:14px}button,select{min-height:44px}
+}
+@media(max-width:520px){.scene{height:clamp(335px,47vh,458px)}.controls .row{width:100%}.controls select{flex:1}
+.transport{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px}
+#scrub{grid-area:1/1/2/4}.actions{grid-area:2/1/3/2}#number{grid-area:2/3/3/4}
+.meters{min-width:0;flex-basis:100%}.controls .views{display:grid;grid-template-columns:1fr auto auto}
+.views label{grid-column:1/-1}.actions button{padding:9px 11px}.views button{font-size:14px}
+#bar{width:105px}#limits,#unit,#iter,#reflection{font-size:12px}#sample{font-size:20px}.note{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="brand"><svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="16" cy="10" rx="14" ry="7"/><ellipse cx="16" cy="10" rx="7" ry="7"/><path d="M2 10h28M16 3v14"/></svg>SOLAR</div>
+<h1 id="title">Interface in three dimensions</h1></div>
+<label class="pick">Simulation<select id="case"></select></label>
+</header>
+<div id="error" role="alert" hidden></div>
+<section class="viewer" aria-label="Interface viewer">
+<div class="scene">
+<canvas id="volume" class="canvas" aria-label="Three-dimensional phase 1 surface. Drag to rotate. Use the view menu for axis-aligned projections."></canvas>
+<canvas id="marks" class="canvas" aria-hidden="true"></canvas>
+<div class="info"><div id="sample"></div><div id="iter"></div><div id="reflection" hidden>Mirrored in y and z</div></div>
+<div id="legend" class="legend"><div id="unit">Phase 1</div><div id="range" hidden><div id="bar"></div><div id="limits" class="row"><span id="low"></span><span id="high"></span></div></div></div>
+<div id="busy">Reading field…</div>
+<div class="tip">Drag to rotate · Scroll to zoom</div>
+</div>
+<div class="transport">
+<div class="actions">
+<button id="play" class="primary">Play</button>
+<button id="prev" aria-label="Previous frame"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h2v14H2zm3 7 11-7v14z"/></svg></button>
+<button id="next" aria-label="Next frame"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M14 2h2v14h-2zM2 2l11 7-11 7z"/></svg></button>
+</div>
+<input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Saved frame">
+<output id="number" for="scrub"></output>
+</div>
+<div class="controls">
+<div class="row"><label for="colour">Colour</label>
+<select id="colour"><option value="0">Interface</option><option value="1">Speed</option><option value="2">Pressure</option></select></div>
+<div class="meters"><label for="level">α₁ level <output id="threshold" for="level">0.50</output></label><input type="range" id="level" min="10" max="90" step="5" value="50"></div>
+<div class="row views"><label for="camera">View</label>
+<select id="camera"><option value="3d">Oblique</option><option value="xz">x–z</option><option value="xy">x–y</option><option value="yz">y–z</option><option value="orbit" disabled>Orbit</option></select>
+<button id="focus" aria-pressed="true">Follow</button>
+<button id="box" aria-pressed="false">Box</button>
+</div>
+</div>
+</section>
+<footer><div class="note" id="grid"></div><div class="note" id="fluids"></div></footer>
+<div class="note" id="caption" aria-live="polite"></div>
+</main>
+<script id="vertex" type="x-shader/x-vertex">#version 300 es
+void main(){
+  vec2 p = vec2((gl_VertexID << 1) & 2,gl_VertexID & 2);
+  gl_Position = vec4(p*2.0-1.0,0.,1.);
+}
+</script>
+<script id="fragment" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+precision highp sampler3D;
+uniform sampler3D field;
+uniform vec2 screen;
+uniform vec3 eye, rightAxis, up, centre, span, cell, lowBox, highBox;
+uniform float pixel, cutoff, stepLength;
+uniform bool mirrorYZ;
+uniform int colour;
+uniform vec2 transfer;
+out vec4 frag;
+vec3 sampleField(vec3 p) {
+  vec3 coord = p/span+.5;
+  if(mirrorYZ) coord.yz=abs(2.*coord.yz-1.);
+  return texture(field,coord).rgb;
+}
+float fraction(vec3 p) {return sampleField(p).r;}
+vec3 palette(float t) {
+  vec3 a=vec3(.298,.400,.667), b=vec3(.071,.71,.761);
+  vec3 c=vec3(.937,.847,.4), d=vec3(.945,.424,.255);
+  float x=clamp(t,0.,1.)*3.;
+  return x<1.?mix(a,b,x):x<2.?mix(b,c,x-1.):mix(c,d,x-2.);
+}
+void main() {
+  vec2 xy=(gl_FragCoord.xy-.5*screen)*pixel;
+  vec3 origin=centre+rightAxis*xy.x+up*xy.y;
+  vec3 ray=-eye;
+  vec3 inv=vec3(ray.x<0.?-1.:1.,ray.y<0.?-1.:1.,ray.z<0.?-1.:1.)/max(abs(ray),vec3(1.e-9));
+  vec3 a=(lowBox-origin)*inv, b=(highBox-origin)*inv;
+  vec3 lo=min(a,b), hi=max(a,b);
+  float first=max(max(lo.x,lo.y),lo.z), last=min(min(hi.x,hi.y),hi.z);
+  if(last<=first) discard;
+  float l=first, r=first;
+  bool found=false;
+  for(int i=0;i<4096;i++) {
+    r=min(first+float(i)*stepLength,last);
+    if(fraction(origin+r*ray)>=cutoff){ found=true; break; }
+    if(r>=last) break;
+    l=r;
+  }
+  if(!found) discard;
+  for(int i=0;i<6;i++){
+    float t=.5*(l+r);
+    if(fraction(origin+t*ray)>=cutoff) r=t; else l=t;
+  }
+  vec3 p=origin+ray*.5*(l+r);
+  vec3 d=cell*.85;
+  vec3 gx=vec3(d.x,0.,0.),gy=vec3(0.,d.y,0.),gz=vec3(0.,0.,d.z);
+  vec3 grad=vec3(fraction(p-gx)-fraction(p+gx),
+                 fraction(p-gy)-fraction(p+gy),
+                 fraction(p-gz)-fraction(p+gz))/d;
+  vec3 n=length(grad)>1.e-7?normalize(grad):eye;
+  n=faceforward(n,ray,n);
+  vec3 light=normalize(-.64*rightAxis+.93*up+.63*eye);
+  float ndv=max(0.,dot(eye,n));
+  float diffuse=max(0.,dot(light,n));
+  float sky=.5+.5*dot(n,up);
+  float glint=pow(max(dot(n,normalize(eye+light)),0.),58.);
+  float rim=pow(1.-ndv,3.);
+  vec3 albedo=vec3(.11,.77,.77);
+  if(colour>0){
+    vec3 data=sampleField(p);
+    float u=colour==1?data.g:data.b;
+    albedo=palette(transfer.x+transfer.y*u);
+  }
+  // Shading reveals curvature. The colour scale maps the underlying scalar.
+  float lambert=.51+.43*diffuse+.15*sky;
+  vec3 rgb=albedo*lambert;
+  if(colour==0) {
+    rgb=albedo*(.30+.53*diffuse+.19*sky);
+    rgb+=vec3(.08,.09,.18)*(1.-sky)+vec3(.05,.06,.09)*ndv;
+    rgb+=vec3(.7,.93,.97)*(.52*glint+.55*rim);
+  } else {
+    rgb=mix(albedo,rgb,.53)+vec3(.12*glint+.09*rim);
+  }
+  frag=vec4(rgb,1.);
+}
+</script>
+<script>
+"use strict";
+const runs=__SOLAR_VOLUMES__;
+const $=id=>document.getElementById(id);
+const canvas=$("volume"), overlay=$("marks"), ctx=overlay.getContext("2d");
+const pi=Math.PI, clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+const norm=v=>Math.hypot(...v);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const fmt=x=>Number(x.toPrecision(4)).toString().replace("-","−");
+const names={deformation:"Sphere deformation and reversal",bubble_3d:"Bubble rising in a closed tank",shock_sphere:"Shock through a helium sphere",spatial_cube_capillary:"Translating capillary drop"};
+let gl,program,texture,uniforms,model,frame,span,cell,cutLo,cutHi;
+let yaw=.64, pitch=.37, zoom=1, follow=true, box=false, drag=null;
+let playing=false, timer=0, serial=0, current=0, target=0, scheduled=0;
+function label(r){
+  return (names[r.name]||r.name.replaceAll("_"," "))+" · "+r.shape.join(" × ")+" · "+(r.device==="gpu"?"Metal":"CPU");
+}
+function error(e){
+  stop(); $("busy").hidden=true;
+  $("error").hidden=false;
+  $("error").textContent=e.message||String(e);
+}
+function setup(){
+  gl=canvas.getContext("webgl2",{alpha:true,premultipliedAlpha:false,antialias:false,preserveDrawingBuffer:true});
+  if(!gl)throw Error("This view needs WebGL 2. For a flat slice use solver/tools/viewer.py.");
+  if(!window.DecompressionStream)throw Error("This browser cannot unpack the embedded data. Use a current browser with DecompressionStream.");
+  function shader(id,type){
+    const sh=gl.createShader(type);
+    gl.shaderSource(sh,$(id).textContent);
+    gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  program=gl.createProgram();
+  gl.attachShader(program,shader("vertex",gl.VERTEX_SHADER));
+  gl.attachShader(program,shader("fragment",gl.FRAGMENT_SHADER));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  uniforms={};
+  for(const key of "screen eye rightAxis up centre span cell lowBox highBox pixel cutoff stepLength mirrorYZ colour transfer".split(" ")){
+    uniforms[key]=gl.getUniformLocation(program,key);
+  }
+  gl.uniform1i(gl.getUniformLocation(program,"field"),0);
+  texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_3D,texture);
+  for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_3D,k,gl.LINEAR);
+  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,k,gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+}
+function stop(){
+  playing=false; clearTimeout(timer);
+  $("play").textContent="Play";
+}
+function setView(mode){
+  if(mode==="3d"){yaw=.64;pitch=.37;}
+  if(mode==="xz"){yaw=0;pitch=0;}
+  if(mode==="yz"){yaw=pi/2;pitch=0;}
+  if(mode==="xy"){yaw=0;pitch=pi/2;}
+  zoom=1;$("camera").value=mode;request();
+}
+function choose(i){
+  stop();model=runs[i];frame=null;
+  const r=model;
+  $("title").textContent=names[r.name]||r.name.replaceAll("_"," ");
+  $("grid").textContent=r.shape.join(" × ")+" cells · "+r.blocks+" blocks · "+(r.device==="gpu"?"Metal":"CPU")+" "+r.precision;
+  $("fluids").textContent="Phase 1   "+r.fluids[0]+"     /     Phase 2   "+r.fluids[1];
+  $("reflection").hidden=!r.mirror;
+  $("scrub").max=r.frames.length-1;
+  $("play").disabled=$("scrub").disabled=r.frames.length<2;
+  $("colour").options[2].disabled=r.pressure[0]===r.pressure[1];
+  $("colour").options[1].disabled=r.speed===0;
+  if($("colour").selectedOptions[0].disabled)$("colour").value="0";
+  span=r.span.map((x,i)=>x*(i>0&&r.mirror?2:1));
+  cell=r.span.map((d,k)=>d/r.shape[k]);
+  $("level").value=50;
+  setView("3d");
+  show(Math.floor((r.frames.length-1)/2));
+}
+async function show(index){
+  const ticket=++serial;
+  const r=model;
+  target=clamp(index,0,r.frames.length-1);
+  const f=r.frames[target];
+  $("scrub").value=target;
+  $("error").hidden=true;
+  const wait=setTimeout(()=>{if(ticket===serial)$("busy").hidden=false;},250);
+  try{
+    if(r.shape.some(n=>n>gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)))throw Error("Grid exceeds this device’s 3D texture limit.");
+    const bytes=atob(f.data), input=new Uint8Array(bytes.length);
+    for(let i=0;i<input.length;i++)input[i]=bytes.charCodeAt(i);
+    const stream=new Blob([input]).stream().pipeThrough(new DecompressionStream("deflate"));
+    const rgb=new Uint8Array(await new Response(stream).arrayBuffer());
+    if(ticket!==serial)return;
+    if(rgb.length!==3*r.shape.reduce((a,b)=>a*b,1))throw Error("Unexpected data size");
+    gl.texImage3D(gl.TEXTURE_3D,0,gl.RGB8,...r.shape,0,gl.RGB,gl.UNSIGNED_BYTE,rgb);
+    if(gl.getError()!==gl.NO_ERROR)throw Error("This browser could not load the saved field.");
+    current=target;frame=f;
+    cutLo=f.crop[0].map((v,i)=>span[i]*(r.mirror && i>0 ? -f.crop[1][i]*.5 : v-.5));
+    cutHi=f.crop[1].map((v,i)=>span[i]*(r.mirror && i>0 ? v*.5 : v-.5));
+    $("sample").textContent=r.frames.at(-1).t<.01?fmt(f.t*1e6)+" μs":fmt(f.t)+" s";
+    $("iter").textContent="Step "+f.step.toLocaleString("en-US");
+    $("number").textContent=(current+1)+" / "+r.frames.length;
+    $("prev").disabled=current===0;$("next").disabled=current===r.frames.length-1;
+    $("busy").hidden=true;
+    draw();
+    if(playing){
+      if(current===r.frames.length-1)stop();
+      else timer=setTimeout(()=>show(current+1),240);
+    }
+  }catch(e){if(ticket===serial)error(e);}
+  finally{clearTimeout(wait);}
+}
+function request(){
+  if(!scheduled)scheduled=setTimeout(()=>{scheduled=0;try{draw();}catch(e){error(e);}},16);
+}
+function draw(){
+  if(!frame||!gl||gl.isContextLost())return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const ratio=drag?Math.min(1,devicePixelRatio):Math.min(1.75,devicePixelRatio);
+  const W=Math.round(w*ratio), H=Math.round(h*ratio);
+  if(W!==canvas.width||H!==canvas.height){canvas.width=overlay.width=W;canvas.height=overlay.height=H;}
+  gl.viewport(0,0,W,H);
+  const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(pitch),se=Math.sin(pitch);
+  const eye=[sa*ce,-ca*ce,se], right=[ca,sa,0], up=[-sa*se,ca*se,ce];
+  const centre=span.map((_,i)=>follow?(cutLo[i]+cutHi[i])/2:0);
+  const size=span.map((s,i)=>follow?(cutHi[i]-cutLo[i]):s);
+  function projected(axis){return dot(size,axis.map(Math.abs));}
+  const viewWidth=follow?Math.max(...size):projected(right);
+  const viewHeight=follow?Math.max(...size):projected(up);
+  const pixel=Math.max(viewWidth/(.79*W),viewHeight/(.76*H))/zoom;
+  const level=Number($("level").value)/100, colour=Number($("colour").value);
+  const p=model.pressure, q=frame.pressure;
+  const scalar=colour===1?[0,model.speed]:p;
+  const transfer=colour===2?[(q[0]-p[0])/(p[1]-p[0]),(q[1]-q[0])/(p[1]-p[0])]:[0,model.speed?frame.speed/model.speed:0];
+  $("threshold").textContent=level.toFixed(2);
+  $("unit").textContent=colour===0?"Phase 1 · α₁ = "+level.toFixed(2):colour===1?"Speed (m/s)":
+    (model.mode==="compressible"?"Pressure (Pa)":"Gauge pressure (Pa)");
+  $("range").hidden=colour===0;
+  $("low").textContent=fmt(scalar[0]);$("high").textContent=fmt(scalar[1]);
+  $("caption").textContent=frame.fraction[1]<level?"The selected level exceeds the largest phase fraction in this frame.":
+    "The surface uses trilinear interpolation of the saved phase fraction. Shading shows curvature. "+(colour?"The colour scale is fixed over the displayed frames. ":"")+
+    "Use the original fields for measurements.";
+  const u=uniforms;
+  gl.uniform2f(u.screen,W,H);gl.uniform2fv(u.transfer,transfer);
+  for(const [key,value] of Object.entries({eye,rightAxis:right,up,centre,span,cell,lowBox:cutLo,highBox:cutHi})){
+    gl.uniform3fv(u[key],value);
+  }
+  gl.uniform1i(u.colour,colour);gl.uniform1i(u.mirrorYZ,model.mirror?1:0);
+  gl.uniform1f(u.pixel,pixel);gl.uniform1f(u.cutoff,level);
+  const diagonal=norm(cutHi.map((x,i)=>x-cutLo[i]));
+  gl.uniform1f(u.stepLength,Math.max(Math.min(...cell)*(drag ? .7 : .26),diagonal/4090));
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+  const spacing=pixel*ratio;
+  function to2(p){
+    const q=p.map((x,i)=>x-centre[i]);
+    return [w/2+dot(q,right)/spacing,h/2-dot(q,up)/spacing];
+  }
+  function line(a,b,c,width){
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke();
+  }
+  if(box){
+    const corners=[];
+    for(let i=0;i<8;i++)corners.push(to2(span.map((s,j)=>(i&(1<<j)) ? .5*s : -.5*s)));
+    for(let i=0;i<8;i++)for(let k=1;k<8;k*=2)if(!(i&k))line(corners[i],corners[i+k],"rgba(184,220,235,.48)",1);
+  }
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  const ox=w<600?43:62,oy=h-(w<600?43:57),radius=w<600?22:29;
+  ctx.font="600 13px system-ui";
+  const colors=["#ffb693","#88e4c0","#a7d8ff"];
+  for(let k=0;k<3;k++){
+    if(Math.abs(eye[k])>.997)continue;
+    const dx=right[k], dy=-up[k];
+    line([ox,oy],[ox+radius*dx,oy+radius*dy],colors[k],2);
+    ctx.fillStyle=colors[k];ctx.fillText("xyz"[k],ox+(radius+11)*dx,oy+(radius+11)*dy);
+  }
+  const aim=spacing*Math.min(w*.24,130),base=10**Math.floor(Math.log10(aim));
+  const length=(aim/base>=5?5:aim/base>=2?2:1)*base;
+  const sx=w/2-length/spacing/2, sy=h-21, ex=w-sx;
+  line([sx,sy],[ex,sy],"#b0cdd7",1.5);
+  for(const x of [sx,ex])line([x,sy-4],[x,sy+4],"#b0cdd7",1.5);
+  ctx.fillStyle="#e0eff3";ctx.font="13px system-ui";
+  ctx.fillText(length<.1?fmt(length*1000)+" mm":fmt(length)+" m",w/2,sy-15);
+}
+function move(e){
+  if(!drag||drag.id!==e.pointerId)return;
+  yaw=drag.a+(drag.x-e.clientX)*.009;
+  pitch=clamp(drag.b+(e.clientY-drag.y)*.009,-pi/2,pi/2);
+  $("camera").value="orbit";request();
+}
+function bind(){
+  canvas.onpointerdown=e=>{
+    if(e.button!==0||drag)return;
+    canvas.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,b:pitch};
+  };
+  canvas.onpointermove=move;
+  canvas.onlostpointercapture=()=>{drag=null;request();};
+  canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-.0015*e.deltaY*(e.deltaMode===1?20:1)),.15,10);request();};
+  canvas.ondblclick=()=>setView("3d");
+  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();error(Error("Graphics paused. Waiting for the device to recover."));});
+  canvas.addEventListener("webglcontextrestored",()=>{try{setup();show(current);}catch(e){error(e);}});
+  $("level").oninput=$("colour").onchange=request;
+  $("camera").onchange=e=>setView(e.target.value);
+  function framing(){
+    $("focus").setAttribute("aria-pressed",String(follow));
+    $("box").setAttribute("aria-pressed",String(box));
+    zoom=1;request();
+  }
+  $("focus").onclick=()=>{follow=!follow;if(follow)box=false;framing();};
+  $("box").onclick=()=>{box=!box;if(box)follow=false;framing();};
+  $("scrub").oninput=e=>{stop();show(+e.target.value);};
+  $("prev").onclick=()=>{stop();show(target-1);};
+  $("next").onclick=()=>{stop();show(target+1);};
+  $("play").onclick=()=>{
+    if(playing){stop();return;}
+    playing=true;$("play").textContent="Pause";
+    show(current===model.frames.length-1?0:current+1);
+  };
+  $("case").onchange=e=>choose(+e.target.value);
+  for(const [i,r] of runs.entries())$("case").add(new Option(label(r),i));
+  new ResizeObserver(request).observe(canvas);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+}
+try{setup();bind();choose(0);}catch(e){error(e);}
+</script>
+</body>
+</html>

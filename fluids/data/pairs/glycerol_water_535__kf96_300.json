@@ -1,0 +1,39 @@
+{
+  "id": "glycerol_water_535__kf96_300",
+  "fluids": [
+    "glycerol_water_535",
+    "kf96_300"
+  ],
+  "kind": "liquid-liquid",
+  "surface_tension": {
+    "model": "constant",
+    "params": {
+      "value": 0.0343
+    },
+    "T_range": [298.15, 298.15],
+    "p_range": null,
+    "source": "hosokawa2017",
+    "provenance": "published",
+    "uncertainty": "The authors give no separate uncertainty for the clean equilibrium value.",
+    "checks": [
+      {
+        "T": 298.15,
+        "p": 101325,
+        "value": 0.0343,
+        "rtol": 1e-06,
+        "source": "hosokawa2017",
+        "independent": false
+      }
+    ]
+  },
+  "diffusivity": null,
+  "miscible": false,
+  "contact_angles": [],
+  "sources": {
+    "hosokawa2017": {
+      "citation": "S. Hosokawa, Y. Masukura, K. Hayashi and A. Tomiyama (2017), Int. J. Multiphase Flow 97, 157–167, §§3–4.2, Table 1 and Fig. 10. Clean interfacial tension σ₀ at 25 °C.",
+      "url": "https://doi.org/10.1016/j.ijmultiphaseflow.2017.08.007"
+    }
+  },
+  "notes": "The authors measured equilibrium interfacial tension by the pendant-drop method. Use this constant for 53.5 wt% glycerol in water against Shin-Etsu KF-96-300cs with no added Triton X-100. Case 1 used silica tracers in both liquids and Rhodamine B in the drop. The authors noted possible trace contamination at the rear. The constant omits surface tension gradients and surfactant dynamics. The check verifies transcription only."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "air__silicone_oil_100000",
+  "fluids": [
+    "air",
+    "silicone_oil_100000"
+  ],
+  "kind": "gas-liquid",
+  "surface_tension": {
+    "model": "constant",
+    "params": {
+      "value": 0.0215
+    },
+    "T_range": [298.15, 298.15],
+    "p_range": null,
+    "uncertainty": null,
+    "source": "sheet",
+    "provenance": "published",
+    "checks": [
+      {
+        "T": 298.15,
+        "p": 101325,
+        "value": 0.0215,
+        "rtol": 0.002,
+        "source": "paper",
+        "independent": false
+      }
+    ]
+  },
+  "diffusivity": null,
+  "miscible": false,
+  "contact_angles": [],
+  "sources": {
+    "sheet": {
+      "citation": "Clearco Products, PSF-100,000cSt silicone fluid, technical data sheet, p. 1.",
+      "url": "https://www.clearcoproducts.com/wp-content/uploads/2025/08/TDS-PSF-100000cSt-Silicone-Fluid.pdf"
+    },
+    "list": {
+      "citation": "Clearco Products, pure silicone fluids, grade viscosity at 25 C and specific gravity.",
+      "url": "https://www.clearcoproducts.com/product/high-viscosity-pure-silicone-fluids/"
+    },
+    "paper": {
+      "citation": "Langley and Thoroddsen (2019), JFM 878 R2, Table 1, Clearco grade properties from supplier.",
+      "url": "https://doi.org/10.1017/jfm.2019.682"
+    }
+  },
+  "notes": "Nominal 298.15 K grade data. The JFM table gives units of dyn/cm and cites the supplier."
+}

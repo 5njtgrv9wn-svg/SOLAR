@@ -1,0 +1,51 @@
+{
+  "id": "roth_m500__water",
+  "fluids": [
+    "roth_m500",
+    "water"
+  ],
+  "kind": "liquid-liquid",
+  "surface_tension": {
+    "model": "constant",
+    "params": {
+      "value": 0.0376
+    },
+    "T_range": [293.15, 293.15],
+    "p_range": null,
+    "source": "hohl",
+    "provenance": "published",
+    "uncertainty": "Single batch, no grade-wide uncertainty given.",
+    "checks": [
+      {
+        "T": 293.15,
+        "p": 101325,
+        "value": 0.0376,
+        "rtol": 1e-06,
+        "source": "hohl",
+        "independent": false
+      },
+      {
+        "T": 293.15,
+        "p": 101325,
+        "value": 0.0376,
+        "rtol": 1e-06,
+        "source": "roehl",
+        "independent": false
+      }
+    ]
+  },
+  "diffusivity": null,
+  "miscible": false,
+  "contact_angles": [],
+  "sources": {
+    "hohl": {
+      "citation": "L. Hohl, S. Röhl and M. Kraume (2023), Chem. Eng. Technol., §3 and Table 1, Carl Roth M500 at 20 °C. Selected property facts converted to SI. The article is CC BY-NC.",
+      "url": "https://doi.org/10.1002/ceat.202200589"
+    },
+    "roehl": {
+      "citation": "S. R. Röhl, dissertation, TU Berlin (2024), Table 4.1. Same research group and data, temperature rounded to 293 K.",
+      "url": "https://doi.org/10.14279/depositonce-20058"
+    }
+  },
+  "notes": "Steady pendant-drop measurement against ultrapure water, without additives. Both checks describe the same batch. The value applies only to this sample at 20 °C."
+}

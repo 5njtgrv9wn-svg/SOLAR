@@ -1,0 +1,4 @@
+# Hysing et al., Quantitative benchmark computations of two-dimensional bubble dynamics, DOI 10.1002/fld.1934
+# Dortmund preprint (2007), Table 5, finest TP2D result, case 1. SI inputs in cases/hysing1.json.
+case,circularity_min,t_min_s,rise_max_m_s,t_max_s,centroid_z_end_m
+1,0.9013,1.9041,0.2417,0.9213,1.0813

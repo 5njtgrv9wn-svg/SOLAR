@@ -1,0 +1,5 @@
+source,time_s,speed_m_s,sphericity,height_D,width_D,peak_m_s,peak_time_s,final_z_m
+TMB580_L3,1,0.35709,0.97418,0.78708,1.10608,,,
+TMB580_L3,3,0.34876,0.95925,0.73368,1.15776,,,
+GNZ_Eulerian_SP,,,,,,0.3519,0.7760,1.4607
+GNZ_ALEn_SP,,,,,,0.3603,0.8800,1.4680

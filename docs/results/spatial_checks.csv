@@ -1,0 +1,14 @@
+comparison,value,upper_limit,passed
+changed_binary_field_8_vs_1_block,0,1,True
+jump_gpu_vs_cpu_axis_32,1.726702763e-06,0.02,True
+L1_64_over_32_axis_matched_cpu,0.2024385988,1,True
+L1_64_over_32_axis_matched_gpu,0.202431798,1,True
+L1_64_over_32_axis_capillary_cpu,0.1928909315,1,True
+L1_64_over_32_axis_capillary_gpu,0.1935197425,1,True
+jump_gpu_vs_cpu_axis_64,3.955219117e-06,0.02,True
+jump_gpu_vs_cpu_cube_32,6.624059274e-06,0.02,True
+L1_64_over_32_cube_matched_cpu,0.2096495503,1,True
+L1_64_over_32_cube_matched_gpu,0.2046848103,1,True
+L1_64_over_32_cube_capillary_cpu,0.1832893777,1,True
+L1_64_over_32_cube_capillary_gpu,0.1833645813,1,True
+jump_gpu_vs_cpu_cube_64,6.661766342e-06,0.02,True

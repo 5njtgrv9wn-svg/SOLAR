@@ -1,0 +1,23 @@
+{
+  "name": "settling",
+  "grid": "settling",
+  "mode": "lowspeed",
+  "axisymmetric": true,
+  "fluids": ["glycerol_water_535", "kf96_300"],
+  "T": 298.15,
+  "p_abs": 101325,
+  "gravity": [0, 0, -9.81],
+  "initial": {
+    "background": "kf96_300",
+    "velocity": [0, 0, 0],
+    "pressure": 0,
+    "shapes": [
+      {"type": "sphere", "fluid": "glycerol_water_535", "center": [0, 0, 0.325], "radius": 0.00415}
+    ]
+  },
+  "t_end": 3.2,
+  "capillary_factor": 0.5,
+  "cfl": 0.35,
+  "output": {"every": 0.1, "history_every": 1, "probes": []},
+  "reference": ["settling.csv"]
+}

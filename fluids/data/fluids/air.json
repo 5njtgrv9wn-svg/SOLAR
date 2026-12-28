@@ -1,0 +1,254 @@
+{
+  "id": "air",
+  "name": "Dry air",
+  "category": "gas",
+  "phase": "gas",
+  "description": "Calorically perfect, dry air at low pressure.",
+  "properties": {
+    "density": {
+      "model": "ideal_gas",
+      "params": {
+        "R": 287.05
+      },
+      "T_range": [250, 400],
+      "p_range": [50000, 101325],
+      "uncertainty": null,
+      "source": "gas",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 250,
+          "p": 101325,
+          "value": 1.4133,
+          "rtol": 0.002,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 300,
+          "p": 101325,
+          "value": 1.1769,
+          "rtol": 0.002,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 350,
+          "p": 101325,
+          "value": 1.0086,
+          "rtol": 0.002,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 400,
+          "p": 101325,
+          "value": 0.8822,
+          "rtol": 0.002,
+          "source": "measurements",
+          "independent": true
+        }
+      ]
+    },
+    "viscosity": {
+      "model": "sutherland",
+      "params": {
+        "ref": 1.716e-05,
+        "T0": 273,
+        "S": 111
+      },
+      "T_range": [250, 400],
+      "p_range": [50000, 101325],
+      "uncertainty": null,
+      "source": "transport",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 250,
+          "p": 101325,
+          "value": 1.606e-05,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 300,
+          "p": 101325,
+          "value": 1.853e-05,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 350,
+          "p": 101325,
+          "value": 2.081e-05,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 400,
+          "p": 101325,
+          "value": 2.294e-05,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        }
+      ]
+    },
+    "thermal_conductivity": {
+      "model": "polynomial",
+      "params": {
+        "a": [0.027948238171467046, 7.178323189601697e-05, -5.3982948608525825e-08],
+        "T_ref": 325.0
+      },
+      "T_range": [250, 400],
+      "p_range": [50000, 101325],
+      "uncertainty": null,
+      "source": "measurements",
+      "provenance": "fitted",
+      "fit_points": [
+        [260, 0.02305],
+        [290, 0.02538],
+        [320, 0.02759],
+        [340, 0.029],
+        [370, 0.03107],
+        [390, 0.03239]
+      ],
+      "checks": [
+        {
+          "T": 250,
+          "p": 101325,
+          "value": 0.02226,
+          "rtol": 0.003,
+          "source": "measurements",
+          "independent": false
+        },
+        {
+          "T": 300,
+          "p": 101325,
+          "value": 0.02614,
+          "rtol": 0.003,
+          "source": "measurements",
+          "independent": false
+        },
+        {
+          "T": 350,
+          "p": 101325,
+          "value": 0.0297,
+          "rtol": 0.003,
+          "source": "measurements",
+          "independent": false
+        },
+        {
+          "T": 400,
+          "p": 101325,
+          "value": 0.03305,
+          "rtol": 0.003,
+          "source": "measurements",
+          "independent": false
+        }
+      ]
+    },
+    "heat_capacity": {
+      "model": "constant",
+      "params": {
+        "value": 1004.6750000000001
+      },
+      "T_range": [250, 400],
+      "p_range": [50000, 101325],
+      "uncertainty": null,
+      "source": "cp",
+      "provenance": "published",
+      "checks": [
+        {
+          "T": 250,
+          "p": 101325,
+          "value": 1005.4,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 300,
+          "p": 101325,
+          "value": 1006.3,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 350,
+          "p": 101325,
+          "value": 1009.2,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        },
+        {
+          "T": 400,
+          "p": 101325,
+          "value": 1014.2,
+          "rtol": 0.01,
+          "source": "measurements",
+          "independent": true
+        }
+      ]
+    }
+  },
+  "sources": {
+    "transport": {
+      "citation": "COMSOL CFD Module 6.4, Sutherland coefficients, Tables 5-2 and 5-3, dry air.",
+      "url": "https://doc.comsol.com/6.4/doc/com.comsol.help.cfd/cfd_ug_fluidflow_high_mach.08.46.html"
+    },
+    "measurements": {
+      "citation": "Hilsenrath (1955) and Touloukian (1970), tabulated in EGBC 16-Chem-B1, Table 1, dry air at one atmosphere.",
+      "url": "https://www.egbc.ca/getmedia/a6d6f7f2-df8e-4c57-a9a2-385bb243e17d/16-Chem-B1#page=7"
+    },
+    "standard": {
+      "citation": "NASA TP 2006-213486, Table 4, standard atmosphere sea-level values.",
+      "url": "https://ntrs.nasa.gov/api/citations/20060053240/downloads/20060053240.pdf#page=32"
+    },
+    "gas": {
+      "citation": "NASA Scientific Ballooning Handbook, Table AA-1, dry air gas constant.",
+      "url": "https://ntrs.nasa.gov/api/citations/20240004989/downloads/50th%20Anniversary%20Ed%20Scientific%20Ballooning%20Handbook.pdf#page=595"
+    },
+    "cp": {
+      "citation": "NASA Glenn Research Center, specific heats and their ratio for dry air at standard conditions.",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/specific-heat-cp-cv/"
+    }
+  },
+  "notes": "The selected operating window is for dilute air near atmospheric pressure. Checks are at 101325 Pa. cp = gamma R/(gamma-1) and c = sqrt(gamma R T) use the perfect-gas approximation. No humidity or condensation model. A separate fit for conductivity avoids the 1.68% high bias of Table 5-3 at 400 K.",
+  "molar_mass": 0.0289644,
+  "eos": {
+    "type": "ideal_gas",
+    "gamma": 1.4,
+    "R": 287.05,
+    "source": "cp",
+    "fitted": "Standard air with R from gas and gamma from cp."
+  },
+  "speed_of_sound": {
+    "model": "power_law_T",
+    "params": {
+      "ref": 340.29228686527705,
+      "T0": 288.15,
+      "n": 0.5
+    },
+    "T_range": [250, 400],
+    "p_range": [50000, 101325],
+    "uncertainty": null,
+    "source": "cp",
+    "provenance": "published",
+    "checks": [
+      {
+        "T": 288.15,
+        "p": 101325,
+        "value": 340.294,
+        "rtol": 0.0001,
+        "source": "standard",
+        "independent": false
+      }
+    ]
+  }
+}
