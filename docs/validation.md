@@ -32,6 +32,12 @@ The optional [large sphere](results/large_drop.csv) advanced 2,097,152 cells acr
 
 ![Projected water thickness during reversible transport and return](results/water-depth.svg)
 
+### Supplementary viscous wave
+
+The [standing-wave test](research/28-viscous-wave.md) compares a moving interface with an analytical solution at equal kinematic viscosity. It adds eight CPU runs and four Metal runs outside the 17 studies. All [12 runs](results/viscous_wave.csv) and [12 comparisons](results/viscous_wave_checks.csv) passed. At 96 cells per wavelength, the RMS errors in signed amplitude were 0.222% and 0.560% on CPU and 0.245% and 0.572% on Metal for density ratios of 1 and 10. Errors are relative to the initial amplitude. The analytical model assumes small amplitude and infinite depth.
+
+![Signed amplitudes on Metal and changes in CPU error across three grids at two density ratios](results/viscous_wave.svg)
+
 ## Compressible motion
 
 | Study | Runs | Main result | Scope |

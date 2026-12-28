@@ -114,6 +114,18 @@ The [recorded extended batch](results/runs.csv) took 2 h 19 min and occupied abo
 
 All 37 generated result files in the extended batch are included under [docs/results](results/). Process time and memory measurements in the block study are specific to this run. A second calculation on other hardware can produce different floating-point results. Check the criteria in each study even when file hashes differ.
 
+## Supplementary test of viscous waves
+
+The [standing-wave study](research/28-viscous-wave.md) follows the signed height of a small disturbance as it oscillates and decays. It has its own output directory and comparison rules separate from the 17 studies above. The first command runs eight CPU cases and four Metal repeats. Omit `--metal` for CPU only. The second command reads the fields independently of the saved tables. The last command plots a complete time series.
+
+```sh
+python3 solver/tools/viscous_wave.py --metal --out runs/viscous-wave
+python3 solver/tools/viscous_wave.py --read runs/viscous-wave --results runs/viscous-review
+python3 solver/tools/viscous_wave_plot.py runs/viscous-review/viscous_wave_series.csv runs/viscous-review/viscous_wave.svg
+```
+
+The analytical reference and the plotting script run without a solver build. To replot the saved results, use `docs/results/viscous_wave_series.csv` for the input and choose a new SVG output path.
+
 ## Inspect saved solutions
 
 The following commands use the explicit standard output path above. Build a self-contained viewer with several computed fields or export selected frames to ParaView.

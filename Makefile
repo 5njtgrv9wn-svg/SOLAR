@@ -11,6 +11,7 @@ check-cpu: all
 	python3 solver/tests/test_bubble_3d.py
 	python3 solver/tests/test_bubble_shape.py
 	python3 solver/tests/test_trajectory.py
+	python3 solver/tests/test_viscous_wave.py
 	python3 solver/tests/test_shock_sphere.py
 	python3 solver/tests/test_shock_sphere_plot.py
 	python3 solver/tests/test_planar_impact.py

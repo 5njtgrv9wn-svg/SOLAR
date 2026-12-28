@@ -70,6 +70,8 @@ In the [block comparison](docs/research/24-block-scale.md) on 4,096,000 cells th
 
 All 73 standard integrations passed their checks. With the eight optional studies included, [164 runs](docs/results/runs.csv) completed and **16 of 17 studies passed**.
 
+In a separate [viscous wave test](docs/research/28-viscous-wave.md), both fluids start at rest. Surface tension sets the interface in motion and viscosity damps it. At 96 cells per wavelength the RMS errors in the CPU wave amplitude over two periods were 0.222% of the initial height at equal density and 0.560% at a density ratio of 10.
+
 In a [falling-drop experiment](docs/research/17-settling.md), the calculated speed in silicone oil was 28.265 mm/s, 2.78% above the measured 27.5 mm/s. The simulation followed an 8.3 mm drop for 10 s and measured its speed at the same travel distance as the experiment.
 
 ![Settling speed, travel through the measurement region and the shape of a drop in silicone oil](docs/results/settling.svg)
